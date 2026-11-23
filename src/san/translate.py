@@ -1,0 +1,147 @@
+"""Translate an agent system S into a plain P/T net Q_S (Section 4.6, Table 1).
+
+* Every place of every agent net becomes a place ``<type>_<place>``.
+* A global place ``lock`` (initially 1 token) makes every step atomic.
+* A *plain* step (no synch-pairs) becomes one transition that consumes the numeric
+  input of the step, produces its numeric output and reads ``lock``.
+* Any other step sigma becomes
+    - ``acq``: consumes the numeric input and ``lock``, produces ``have``;
+    - ``syh`` for every synch-pair (p, q): moves one agent p -> q, reads ``have``;
+    - ``rel``: consumes ``have``, produces the numeric output and returns ``lock``.
+  The number of ``syh`` firings is the binding.
+
+Known deviation: if a transition has a synch-arc into *and* out of the same place
+chain (p -> t -> q and q -> t -> r), ``syh`` can move an agent p -> q -> r inside one
+step, which the step rule does not allow. The models in ``models/`` do not use this.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+
+from san.model import AgentSystem
+from san.ptnet import PTNet
+from san.steps import Step, enumerate_steps
+
+LOCK = "lock"
+
+_ID_RE = re.compile(r"[^A-Za-z0-9_]")
+
+
+def _sanitize(s: str) -> str:
+    return _ID_RE.sub("_", s)
+
+
+def place_id(tau: str, place: str) -> str:
+    return _sanitize(f"{tau}_{place}")
+
+
+def step_id(step: Step) -> str:
+    label = step.label if step.label is not None else "eps"
+    body = "__".join(f"{tau}_{t}" for tau, t in step.transitions)
+    return _sanitize(f"{label}__{body}")
+
+
+def numeric_pre(system: AgentSystem, step: Step) -> Counter[str]:
+    out: Counter[str] = Counter()
+    for tau, t in step.transitions:
+        for arc in system.nets[tau].inputs(t):
+            if not arc.is_synch:
+                out[place_id(tau, arc.source)] += arc.weight
+    return out
+
+
+def numeric_post(system: AgentSystem, step: Step) -> Counter[str]:
+    out: Counter[str] = Counter()
+    for tau, t in step.transitions:
+        for arc in system.nets[tau].outputs(t):
+            if not arc.is_synch:
+                out[place_id(tau, arc.target)] += arc.weight
+    return out
+
+
+def synch_pairs(system: AgentSystem, step: Step) -> list[tuple[str, str]]:
+    """Pairs (p, q), p != q, with some t in the step having synch-arcs (p, t) and (t, q)."""
+    pairs: list[tuple[str, str]] = []
+    for tau, t in step.transitions:
+        net = system.nets[tau]
+        for a_in in net.synch_inputs(t):
+            for a_out in net.synch_outputs(t):
+                if a_in.source != a_out.target:
+                    pair = (place_id(tau, a_in.source), place_id(tau, a_out.target))
+                    if pair not in pairs:
+                        pairs.append(pair)
+    return pairs
+
+
+def entry_transition(system: AgentSystem, step: Step) -> str:
+    """The Q_S transition whose firing starts ``step``: t_sigma if plain, else acq_sigma.
+
+    Since rel_sigma can always complete a started step, ``step`` occurs in RG(S, k)
+    exactly if this transition is fireable in some reachable marking of Q_S.
+    """
+    sid = step_id(step)
+    return sid if not synch_pairs(system, step) else f"acq__{sid}"
+
+
+def entry_transitions(system: AgentSystem) -> dict[tuple[str, str], list[str]]:
+    """For every agent transition (tau, t): the Q_S transitions starting a step containing it."""
+    out: dict[tuple[str, str], list[str]] = {
+        (tau, t): [] for tau, net in system.nets.items() for t in net.transitions
+    }
+    for step in enumerate_steps(system):
+        name = entry_transition(system, step)
+        for tt in step.transitions:
+            out[tt].append(name)
+    return out
+
+
+def translate(system: AgentSystem, population: dict[str, int] | None = None) -> PTNet:
+    """Build Q_S. ``population`` only sets the initial marking (M^k_0 plus the lock token)."""
+    pop = system.resolve_population(population)
+    q = PTNet(name=_sanitize(system.name))
+
+    for tau, net in system.nets.items():
+        for p in net.places:
+            q.add_place(place_id(tau, p), pop[tau] if p == net.initial else 0)
+    q.add_place(LOCK, 1)
+
+    for step in enumerate_steps(system):
+        sid = step_id(step)
+        pre, post = numeric_pre(system, step), numeric_post(system, step)
+        pairs = synch_pairs(system, step)
+
+        if not pairs:
+            q.add_transition(sid)
+            for p, w in pre.items():
+                q.add_input(p, sid, w)
+            for p, w in post.items():
+                q.add_output(sid, p, w)
+            q.add_read(LOCK, sid)
+            continue
+
+        have = f"have__{sid}"
+        acq, rel = f"acq__{sid}", f"rel__{sid}"
+        q.add_place(have, 0)
+
+        q.add_transition(acq)
+        for p, w in pre.items():
+            q.add_input(p, acq, w)
+        q.add_input(LOCK, acq)
+        q.add_output(acq, have)
+
+        for p, r in pairs:
+            syh = f"syh__{sid}__{p}__{r}"
+            q.add_transition(syh)
+            q.add_input(p, syh)
+            q.add_output(syh, r)
+            q.add_read(have, syh)
+
+        q.add_transition(rel)
+        q.add_input(have, rel)
+        for p, w in post.items():
+            q.add_output(rel, p, w)
+        q.add_output(rel, LOCK)
+
+    return q

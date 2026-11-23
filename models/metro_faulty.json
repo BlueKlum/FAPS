@@ -1,0 +1,828 @@
+{
+  "name": "metro_faulty",
+  "description": "Faulty metro variant: the Steward's shutdown is local (goOffDuty), so the steward can go off duty before a door alarm and is then unavailable to reactivate the train.",
+  "parameters": {
+    "K": 1,
+    "n": 2
+  },
+  "population": {
+    "Train": "K",
+    "Track": 3,
+    "Control": 1,
+    "Steward": 1,
+    "Door": "2K",
+    "Passenger": "n"
+  },
+  "synchronising": [
+    "dispatch",
+    "open",
+    "approach",
+    "closeDoor",
+    "obstructed",
+    "doorAlarm",
+    "callSteward",
+    "reactivate",
+    "lockDoors",
+    "grantDeparture",
+    "move",
+    "withdraw",
+    "unload",
+    "stepIn",
+    "pass",
+    "shutdown"
+  ],
+  "nets": {
+    "Train": {
+      "places": [
+        "depot",
+        "stopped",
+        "doorsOpen",
+        "closing0",
+        "closing1",
+        "closing2",
+        "alarm",
+        "doorsLocked",
+        "cleared",
+        "parked",
+        "final"
+      ],
+      "initial": "depot",
+      "final": "final",
+      "transitions": {
+        "dispatch": "dispatch",
+        "open": "open",
+        "approach": "approach",
+        "warn": "warn",
+        "closeDoor0": "closeDoor",
+        "closeDoor1": "closeDoor",
+        "closeDoor2": "closeDoor",
+        "obstructed0": "obstructed",
+        "obstructed1": "obstructed",
+        "doorAlarm": "doorAlarm",
+        "reactivate": "reactivate",
+        "lockDoors0": "lockDoors",
+        "lockDoors1": "lockDoors",
+        "lockDoors2": "lockDoors",
+        "grantDeparture": "grantDeparture",
+        "move": "move",
+        "withdraw": "withdraw",
+        "unload": "unload",
+        "shutdown": "shutdown"
+      },
+      "arcs": [
+        [
+          "depot",
+          "dispatch"
+        ],
+        [
+          "dispatch",
+          "stopped"
+        ],
+        [
+          "stopped",
+          "open"
+        ],
+        [
+          "open",
+          "doorsOpen"
+        ],
+        [
+          "doorsOpen",
+          "approach"
+        ],
+        [
+          "approach",
+          "doorsOpen"
+        ],
+        [
+          "doorsOpen",
+          "warn"
+        ],
+        [
+          "warn",
+          "closing0"
+        ],
+        [
+          "closing0",
+          "closeDoor0"
+        ],
+        [
+          "closeDoor0",
+          "closing0"
+        ],
+        [
+          "closing1",
+          "closeDoor1"
+        ],
+        [
+          "closeDoor1",
+          "closing1"
+        ],
+        [
+          "closing2",
+          "closeDoor2"
+        ],
+        [
+          "closeDoor2",
+          "closing2"
+        ],
+        [
+          "closing0",
+          "obstructed0"
+        ],
+        [
+          "obstructed0",
+          "closing1"
+        ],
+        [
+          "closing1",
+          "obstructed1"
+        ],
+        [
+          "obstructed1",
+          "closing2"
+        ],
+        [
+          "closing2",
+          "doorAlarm"
+        ],
+        [
+          "doorAlarm",
+          "alarm"
+        ],
+        [
+          "alarm",
+          "reactivate"
+        ],
+        [
+          "reactivate",
+          "closing0"
+        ],
+        [
+          "closing0",
+          "lockDoors0"
+        ],
+        [
+          "lockDoors0",
+          "doorsLocked"
+        ],
+        [
+          "closing1",
+          "lockDoors1"
+        ],
+        [
+          "lockDoors1",
+          "doorsLocked"
+        ],
+        [
+          "closing2",
+          "lockDoors2"
+        ],
+        [
+          "lockDoors2",
+          "doorsLocked"
+        ],
+        [
+          "doorsLocked",
+          "grantDeparture"
+        ],
+        [
+          "grantDeparture",
+          "cleared"
+        ],
+        [
+          "cleared",
+          "move"
+        ],
+        [
+          "move",
+          "stopped"
+        ],
+        [
+          "cleared",
+          "withdraw"
+        ],
+        [
+          "withdraw",
+          "parked"
+        ],
+        [
+          "parked",
+          "unload",
+          "K"
+        ],
+        [
+          "unload",
+          "parked",
+          "K"
+        ],
+        [
+          "parked",
+          "shutdown",
+          "K"
+        ],
+        [
+          "shutdown",
+          "final",
+          "K"
+        ]
+      ]
+    },
+    "Track": {
+      "places": [
+        "init",
+        "free1",
+        "free2",
+        "free3",
+        "stopped1",
+        "stopped2",
+        "stopped3",
+        "cleared1",
+        "cleared2",
+        "cleared3",
+        "final"
+      ],
+      "initial": "init",
+      "final": "final",
+      "transitions": {
+        "setup": null,
+        "dispatch": "dispatch",
+        "grantDeparture1": "grantDeparture",
+        "grantDeparture2": "grantDeparture",
+        "grantDeparture3": "grantDeparture",
+        "move1": "move",
+        "move2": "move",
+        "move3": "move",
+        "withdraw": "withdraw",
+        "shutdown": "shutdown"
+      },
+      "arcs": [
+        [
+          "init",
+          "setup",
+          3
+        ],
+        [
+          "setup",
+          "free1"
+        ],
+        [
+          "setup",
+          "free2"
+        ],
+        [
+          "setup",
+          "free3"
+        ],
+        [
+          "free1",
+          "dispatch"
+        ],
+        [
+          "dispatch",
+          "stopped1"
+        ],
+        [
+          "stopped1",
+          "grantDeparture1"
+        ],
+        [
+          "grantDeparture1",
+          "cleared1"
+        ],
+        [
+          "stopped2",
+          "grantDeparture2"
+        ],
+        [
+          "grantDeparture2",
+          "cleared2"
+        ],
+        [
+          "stopped3",
+          "grantDeparture3"
+        ],
+        [
+          "grantDeparture3",
+          "cleared3"
+        ],
+        [
+          "cleared1",
+          "move1"
+        ],
+        [
+          "free2",
+          "move1"
+        ],
+        [
+          "move1",
+          "free1"
+        ],
+        [
+          "move1",
+          "stopped2"
+        ],
+        [
+          "cleared2",
+          "move2"
+        ],
+        [
+          "free3",
+          "move2"
+        ],
+        [
+          "move2",
+          "free2"
+        ],
+        [
+          "move2",
+          "stopped3"
+        ],
+        [
+          "cleared3",
+          "move3"
+        ],
+        [
+          "free1",
+          "move3"
+        ],
+        [
+          "move3",
+          "free3"
+        ],
+        [
+          "move3",
+          "stopped1"
+        ],
+        [
+          "cleared3",
+          "withdraw"
+        ],
+        [
+          "withdraw",
+          "free3"
+        ],
+        [
+          "free1",
+          "shutdown"
+        ],
+        [
+          "free2",
+          "shutdown"
+        ],
+        [
+          "free3",
+          "shutdown"
+        ],
+        [
+          "shutdown",
+          "final",
+          3
+        ]
+      ]
+    },
+    "Control": {
+      "places": [
+        "init",
+        "monitoring",
+        "alarmRaised",
+        "awaitingSteward",
+        "final"
+      ],
+      "initial": "init",
+      "final": "final",
+      "transitions": {
+        "onDuty": null,
+        "dispatch": "dispatch",
+        "withdraw": "withdraw",
+        "doorAlarm": "doorAlarm",
+        "callSteward": "callSteward",
+        "reactivate": "reactivate",
+        "shutdown": "shutdown"
+      },
+      "arcs": [
+        [
+          "init",
+          "onDuty"
+        ],
+        [
+          "onDuty",
+          "monitoring"
+        ],
+        [
+          "monitoring",
+          "dispatch"
+        ],
+        [
+          "dispatch",
+          "monitoring"
+        ],
+        [
+          "monitoring",
+          "withdraw"
+        ],
+        [
+          "withdraw",
+          "monitoring"
+        ],
+        [
+          "monitoring",
+          "doorAlarm"
+        ],
+        [
+          "doorAlarm",
+          "alarmRaised"
+        ],
+        [
+          "alarmRaised",
+          "callSteward"
+        ],
+        [
+          "callSteward",
+          "awaitingSteward"
+        ],
+        [
+          "awaitingSteward",
+          "reactivate"
+        ],
+        [
+          "reactivate",
+          "monitoring"
+        ],
+        [
+          "monitoring",
+          "shutdown"
+        ],
+        [
+          "shutdown",
+          "final"
+        ]
+      ]
+    },
+    "Steward": {
+      "places": [
+        "init",
+        "patrolling",
+        "enRoute",
+        "atTrain",
+        "final"
+      ],
+      "initial": "init",
+      "final": "final",
+      "transitions": {
+        "onDuty": null,
+        "callSteward": "callSteward",
+        "arriveAtTrain": "arriveAtTrain",
+        "reactivate": "reactivate",
+        "goOffDuty": "goOffDuty"
+      },
+      "arcs": [
+        [
+          "init",
+          "onDuty"
+        ],
+        [
+          "onDuty",
+          "patrolling"
+        ],
+        [
+          "patrolling",
+          "callSteward"
+        ],
+        [
+          "callSteward",
+          "enRoute"
+        ],
+        [
+          "enRoute",
+          "arriveAtTrain"
+        ],
+        [
+          "arriveAtTrain",
+          "atTrain"
+        ],
+        [
+          "atTrain",
+          "reactivate"
+        ],
+        [
+          "reactivate",
+          "patrolling"
+        ],
+        [
+          "patrolling",
+          "goOffDuty"
+        ],
+        [
+          "goOffDuty",
+          "final"
+        ]
+      ]
+    },
+    "Door": {
+      "places": [
+        "init",
+        "locked",
+        "frontFree",
+        "frontBusy",
+        "frontClosed",
+        "rearFree",
+        "rearBusy",
+        "rearClosed",
+        "final"
+      ],
+      "initial": "init",
+      "final": "final",
+      "transitions": {
+        "install": null,
+        "grantDeparture": "grantDeparture",
+        "open": "open",
+        "stepInFront": "stepIn",
+        "passFront": "pass",
+        "obstructedFront": "obstructed",
+        "doorAlarmFront": "doorAlarm",
+        "closeDoorFront": "closeDoor",
+        "stepInRear": "stepIn",
+        "passRear": "pass",
+        "obstructedRear": "obstructed",
+        "doorAlarmRear": "doorAlarm",
+        "closeDoorRear": "closeDoor",
+        "lockDoors": "lockDoors",
+        "shutdown": "shutdown"
+      },
+      "arcs": [
+        [
+          "init",
+          "install",
+          "2K"
+        ],
+        [
+          "install",
+          "locked",
+          "2K"
+        ],
+        [
+          "locked",
+          "grantDeparture",
+          2
+        ],
+        [
+          "grantDeparture",
+          "locked",
+          2
+        ],
+        [
+          "locked",
+          "open",
+          2
+        ],
+        [
+          "open",
+          "frontFree"
+        ],
+        [
+          "open",
+          "rearFree"
+        ],
+        [
+          "frontFree",
+          "stepInFront"
+        ],
+        [
+          "stepInFront",
+          "frontBusy"
+        ],
+        [
+          "frontBusy",
+          "passFront"
+        ],
+        [
+          "passFront",
+          "frontFree"
+        ],
+        [
+          "frontBusy",
+          "obstructedFront"
+        ],
+        [
+          "obstructedFront",
+          "frontBusy"
+        ],
+        [
+          "frontBusy",
+          "doorAlarmFront"
+        ],
+        [
+          "doorAlarmFront",
+          "frontBusy"
+        ],
+        [
+          "frontFree",
+          "closeDoorFront"
+        ],
+        [
+          "closeDoorFront",
+          "frontClosed"
+        ],
+        [
+          "rearFree",
+          "stepInRear"
+        ],
+        [
+          "stepInRear",
+          "rearBusy"
+        ],
+        [
+          "rearBusy",
+          "passRear"
+        ],
+        [
+          "passRear",
+          "rearFree"
+        ],
+        [
+          "rearBusy",
+          "obstructedRear"
+        ],
+        [
+          "obstructedRear",
+          "rearBusy"
+        ],
+        [
+          "rearBusy",
+          "doorAlarmRear"
+        ],
+        [
+          "doorAlarmRear",
+          "rearBusy"
+        ],
+        [
+          "rearFree",
+          "closeDoorRear"
+        ],
+        [
+          "closeDoorRear",
+          "rearClosed"
+        ],
+        [
+          "frontClosed",
+          "lockDoors"
+        ],
+        [
+          "rearClosed",
+          "lockDoors"
+        ],
+        [
+          "lockDoors",
+          "locked",
+          2
+        ],
+        [
+          "locked",
+          "shutdown",
+          "2K"
+        ],
+        [
+          "shutdown",
+          "final",
+          "2K"
+        ]
+      ]
+    },
+    "Passenger": {
+      "places": [
+        "init",
+        "platform",
+        "wantIn",
+        "passingIn",
+        "onboard",
+        "wantOut",
+        "passingOut",
+        "exited",
+        "final"
+      ],
+      "initial": "init",
+      "final": "final",
+      "transitions": {
+        "arrive": null,
+        "approach": "approach",
+        "stepBack": null,
+        "stepInBoard": "stepIn",
+        "passIn": "pass",
+        "open": "open",
+        "stayOn": null,
+        "stepInAlight": "stepIn",
+        "passOut": "pass",
+        "leaveStation": "leaveStation",
+        "unload": "unload",
+        "shutdown": "shutdown"
+      },
+      "arcs": [
+        [
+          "init",
+          "arrive"
+        ],
+        [
+          "arrive",
+          "platform"
+        ],
+        [
+          "platform",
+          "approach",
+          "*"
+        ],
+        [
+          "approach",
+          "wantIn",
+          "*"
+        ],
+        [
+          "wantIn",
+          "stepBack"
+        ],
+        [
+          "stepBack",
+          "platform"
+        ],
+        [
+          "wantIn",
+          "stepInBoard"
+        ],
+        [
+          "stepInBoard",
+          "passingIn"
+        ],
+        [
+          "passingIn",
+          "passIn"
+        ],
+        [
+          "passIn",
+          "onboard"
+        ],
+        [
+          "onboard",
+          "open",
+          "*"
+        ],
+        [
+          "open",
+          "wantOut",
+          "*"
+        ],
+        [
+          "wantOut",
+          "stayOn"
+        ],
+        [
+          "stayOn",
+          "onboard"
+        ],
+        [
+          "wantOut",
+          "stepInAlight"
+        ],
+        [
+          "stepInAlight",
+          "passingOut"
+        ],
+        [
+          "passingOut",
+          "passOut"
+        ],
+        [
+          "passOut",
+          "platform"
+        ],
+        [
+          "platform",
+          "leaveStation"
+        ],
+        [
+          "leaveStation",
+          "exited"
+        ],
+        [
+          "onboard",
+          "unload",
+          "*"
+        ],
+        [
+          "unload",
+          "exited",
+          "*"
+        ],
+        [
+          "exited",
+          "shutdown",
+          "n"
+        ],
+        [
+          "shutdown",
+          "final",
+          "n"
+        ]
+      ]
+    }
+  }
+}

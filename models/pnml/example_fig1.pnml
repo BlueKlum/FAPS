@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="example_fig1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>example_fig1</text>
+    </name>
+    <page id="page0">
+      <place id="X_p1">
+        <name>
+          <text>X_p1</text>
+        </name>
+        <graphics>
+          <position x="100" y="100" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="X_p2">
+        <name>
+          <text>X_p2</text>
+        </name>
+        <graphics>
+          <position x="250" y="100" />
+        </graphics>
+      </place>
+      <place id="X_p3">
+        <name>
+          <text>X_p3</text>
+        </name>
+        <graphics>
+          <position x="400" y="100" />
+        </graphics>
+      </place>
+      <place id="Y_q1">
+        <name>
+          <text>Y_q1</text>
+        </name>
+        <graphics>
+          <position x="550" y="100" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="Y_q2">
+        <name>
+          <text>Y_q2</text>
+        </name>
+        <graphics>
+          <position x="700" y="100" />
+        </graphics>
+      </place>
+      <place id="Y_q3">
+        <name>
+          <text>Y_q3</text>
+        </name>
+        <graphics>
+          <position x="100" y="250" />
+        </graphics>
+      </place>
+      <place id="lock">
+        <name>
+          <text>lock</text>
+        </name>
+        <graphics>
+          <position x="250" y="250" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="have__eps__Y_v">
+        <name>
+          <text>have__eps__Y_v</text>
+        </name>
+        <graphics>
+          <position x="400" y="250" />
+        </graphics>
+      </place>
+      <place id="have__alpha__X_t1__Y_u1">
+        <name>
+          <text>have__alpha__X_t1__Y_u1</text>
+        </name>
+        <graphics>
+          <position x="550" y="250" />
+        </graphics>
+      </place>
+      <transition id="beta__X_t2">
+        <name>
+          <text>beta__X_t2</text>
+        </name>
+        <graphics>
+          <position x="100" y="550" />
+        </graphics>
+      </transition>
+      <transition id="acq__eps__Y_v">
+        <name>
+          <text>acq__eps__Y_v</text>
+        </name>
+        <graphics>
+          <position x="250" y="550" />
+        </graphics>
+      </transition>
+      <transition id="syh__eps__Y_v__Y_q2__Y_q3">
+        <name>
+          <text>syh__eps__Y_v__Y_q2__Y_q3</text>
+        </name>
+        <graphics>
+          <position x="400" y="550" />
+        </graphics>
+      </transition>
+      <transition id="rel__eps__Y_v">
+        <name>
+          <text>rel__eps__Y_v</text>
+        </name>
+        <graphics>
+          <position x="550" y="550" />
+        </graphics>
+      </transition>
+      <transition id="acq__alpha__X_t1__Y_u1">
+        <name>
+          <text>acq__alpha__X_t1__Y_u1</text>
+        </name>
+        <graphics>
+          <position x="700" y="550" />
+        </graphics>
+      </transition>
+      <transition id="syh__alpha__X_t1__Y_u1__Y_q1__Y_q2">
+        <name>
+          <text>syh__alpha__X_t1__Y_u1__Y_q1__Y_q2</text>
+        </name>
+        <graphics>
+          <position x="100" y="700" />
+        </graphics>
+      </transition>
+      <transition id="rel__alpha__X_t1__Y_u1">
+        <name>
+          <text>rel__alpha__X_t1__Y_u1</text>
+        </name>
+        <graphics>
+          <position x="250" y="700" />
+        </graphics>
+      </transition>
+      <transition id="alpha__X_t1__Y_u2">
+        <name>
+          <text>alpha__X_t1__Y_u2</text>
+        </name>
+        <graphics>
+          <position x="400" y="700" />
+        </graphics>
+      </transition>
+      <arc id="a0" source="X_p2" target="beta__X_t2" />
+      <arc id="a1" source="lock" target="beta__X_t2" />
+      <arc id="a2" source="beta__X_t2" target="X_p3" />
+      <arc id="a3" source="beta__X_t2" target="lock" />
+      <arc id="a4" source="lock" target="acq__eps__Y_v" />
+      <arc id="a5" source="acq__eps__Y_v" target="have__eps__Y_v" />
+      <arc id="a6" source="Y_q2" target="syh__eps__Y_v__Y_q2__Y_q3" />
+      <arc id="a7" source="have__eps__Y_v" target="syh__eps__Y_v__Y_q2__Y_q3" />
+      <arc id="a8" source="syh__eps__Y_v__Y_q2__Y_q3" target="Y_q3" />
+      <arc id="a9" source="syh__eps__Y_v__Y_q2__Y_q3" target="have__eps__Y_v" />
+      <arc id="a10" source="have__eps__Y_v" target="rel__eps__Y_v" />
+      <arc id="a11" source="rel__eps__Y_v" target="lock" />
+      <arc id="a12" source="X_p1" target="acq__alpha__X_t1__Y_u1" />
+      <arc id="a13" source="lock" target="acq__alpha__X_t1__Y_u1" />
+      <arc id="a14" source="acq__alpha__X_t1__Y_u1" target="have__alpha__X_t1__Y_u1" />
+      <arc id="a15" source="Y_q1" target="syh__alpha__X_t1__Y_u1__Y_q1__Y_q2" />
+      <arc id="a16" source="have__alpha__X_t1__Y_u1" target="syh__alpha__X_t1__Y_u1__Y_q1__Y_q2" />
+      <arc id="a17" source="syh__alpha__X_t1__Y_u1__Y_q1__Y_q2" target="Y_q2" />
+      <arc id="a18" source="syh__alpha__X_t1__Y_u1__Y_q1__Y_q2" target="have__alpha__X_t1__Y_u1" />
+      <arc id="a19" source="have__alpha__X_t1__Y_u1" target="rel__alpha__X_t1__Y_u1" />
+      <arc id="a20" source="rel__alpha__X_t1__Y_u1" target="X_p2" />
+      <arc id="a21" source="rel__alpha__X_t1__Y_u1" target="lock" />
+      <arc id="a22" source="X_p1" target="alpha__X_t1__Y_u2" />
+      <arc id="a23" source="Y_q1" target="alpha__X_t1__Y_u2">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="lock" target="alpha__X_t1__Y_u2" />
+      <arc id="a25" source="alpha__X_t1__Y_u2" target="X_p2" />
+      <arc id="a26" source="alpha__X_t1__Y_u2" target="Y_q2">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a27" source="alpha__X_t1__Y_u2" target="lock" />
+    </page>
+  </net>
+</pnml>

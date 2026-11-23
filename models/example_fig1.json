@@ -1,0 +1,29 @@
+{
+  "name": "example_fig1",
+  "description": "Agent nets N_X and N_Y from Fig. 1 / Examples 1-7 of the report.",
+  "synchronising": ["alpha"],
+  "population": {"X": 1, "Y": 1},
+  "nets": {
+    "X": {
+      "places": ["p1", "p2", "p3"],
+      "initial": "p1",
+      "final": "p3",
+      "transitions": {"t1": "alpha", "t2": "beta"},
+      "arcs": [
+        ["p1", "t1"], ["t1", "p2"],
+        ["p2", "t2"], ["t2", "p3"]
+      ]
+    },
+    "Y": {
+      "places": ["q1", "q2", "q3"],
+      "initial": "q1",
+      "final": "q3",
+      "transitions": {"u1": "alpha", "u2": "alpha", "v": null},
+      "arcs": [
+        ["q1", "u1", "*"], ["u1", "q2", "*"],
+        ["q1", "u2", 2],   ["u2", "q2", 2],
+        ["q2", "v", "*"],  ["v", "q3", "*"]
+      ]
+    }
+  }
+}

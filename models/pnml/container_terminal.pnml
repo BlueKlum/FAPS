@@ -1,0 +1,491 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="container_terminal" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>container_terminal</text>
+    </name>
+    <page id="page0">
+      <place id="Container_yard">
+        <name>
+          <text>Container_yard</text>
+        </name>
+        <graphics>
+          <position x="100" y="100" />
+        </graphics>
+        <initialMarking>
+          <text>5</text>
+        </initialMarking>
+      </place>
+      <place id="Container_scanned">
+        <name>
+          <text>Container_scanned</text>
+        </name>
+        <graphics>
+          <position x="250" y="100" />
+        </graphics>
+      </place>
+      <place id="Container_held">
+        <name>
+          <text>Container_held</text>
+        </name>
+        <graphics>
+          <position x="400" y="100" />
+        </graphics>
+      </place>
+      <place id="Container_cleared">
+        <name>
+          <text>Container_cleared</text>
+        </name>
+        <graphics>
+          <position x="550" y="100" />
+        </graphics>
+      </place>
+      <place id="Container_onTruck">
+        <name>
+          <text>Container_onTruck</text>
+        </name>
+        <graphics>
+          <position x="700" y="100" />
+        </graphics>
+      </place>
+      <place id="Container_atQuay">
+        <name>
+          <text>Container_atQuay</text>
+        </name>
+        <graphics>
+          <position x="850" y="100" />
+        </graphics>
+      </place>
+      <place id="Container_onShip">
+        <name>
+          <text>Container_onShip</text>
+        </name>
+        <graphics>
+          <position x="1000" y="100" />
+        </graphics>
+      </place>
+      <place id="Truck_depot">
+        <name>
+          <text>Truck_depot</text>
+        </name>
+        <graphics>
+          <position x="100" y="250" />
+        </graphics>
+        <initialMarking>
+          <text>5</text>
+        </initialMarking>
+      </place>
+      <place id="Truck_loaded">
+        <name>
+          <text>Truck_loaded</text>
+        </name>
+        <graphics>
+          <position x="250" y="250" />
+        </graphics>
+      </place>
+      <place id="Truck_arrived">
+        <name>
+          <text>Truck_arrived</text>
+        </name>
+        <graphics>
+          <position x="400" y="250" />
+        </graphics>
+      </place>
+      <place id="Truck_end">
+        <name>
+          <text>Truck_end</text>
+        </name>
+        <graphics>
+          <position x="550" y="250" />
+        </graphics>
+      </place>
+      <place id="Ship_berthed">
+        <name>
+          <text>Ship_berthed</text>
+        </name>
+        <graphics>
+          <position x="700" y="250" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="Ship_loading">
+        <name>
+          <text>Ship_loading</text>
+        </name>
+        <graphics>
+          <position x="850" y="250" />
+        </graphics>
+      </place>
+      <place id="Ship_sailed">
+        <name>
+          <text>Ship_sailed</text>
+        </name>
+        <graphics>
+          <position x="1000" y="250" />
+        </graphics>
+      </place>
+      <place id="Crane_ready">
+        <name>
+          <text>Crane_ready</text>
+        </name>
+        <graphics>
+          <position x="100" y="400" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="Crane_idle">
+        <name>
+          <text>Crane_idle</text>
+        </name>
+        <graphics>
+          <position x="250" y="400" />
+        </graphics>
+      </place>
+      <place id="Crane_twinLifting">
+        <name>
+          <text>Crane_twinLifting</text>
+        </name>
+        <graphics>
+          <position x="400" y="400" />
+        </graphics>
+      </place>
+      <place id="Crane_leading">
+        <name>
+          <text>Crane_leading</text>
+        </name>
+        <graphics>
+          <position x="550" y="400" />
+        </graphics>
+      </place>
+      <place id="Crane_assisting">
+        <name>
+          <text>Crane_assisting</text>
+        </name>
+        <graphics>
+          <position x="700" y="400" />
+        </graphics>
+      </place>
+      <place id="Crane_offDuty">
+        <name>
+          <text>Crane_offDuty</text>
+        </name>
+        <graphics>
+          <position x="850" y="400" />
+        </graphics>
+      </place>
+      <place id="lock">
+        <name>
+          <text>lock</text>
+        </name>
+        <graphics>
+          <position x="1000" y="400" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip">
+        <name>
+          <text>have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip</text>
+        </name>
+        <graphics>
+          <position x="100" y="550" />
+        </graphics>
+      </place>
+      <place id="have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck">
+        <name>
+          <text>have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck</text>
+        </name>
+        <graphics>
+          <position x="250" y="550" />
+        </graphics>
+      </place>
+      <place id="have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck">
+        <name>
+          <text>have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck</text>
+        </name>
+        <graphics>
+          <position x="400" y="550" />
+        </graphics>
+      </place>
+      <transition id="scan__Container_scan">
+        <name>
+          <text>scan__Container_scan</text>
+        </name>
+        <graphics>
+          <position x="100" y="850" />
+        </graphics>
+      </transition>
+      <transition id="flag__Container_flag">
+        <name>
+          <text>flag__Container_flag</text>
+        </name>
+        <graphics>
+          <position x="250" y="850" />
+        </graphics>
+      </transition>
+      <transition id="reinspect__Container_reinspect">
+        <name>
+          <text>reinspect__Container_reinspect</text>
+        </name>
+        <graphics>
+          <position x="400" y="850" />
+        </graphics>
+      </transition>
+      <transition id="release__Container_release">
+        <name>
+          <text>release__Container_release</text>
+        </name>
+        <graphics>
+          <position x="550" y="850" />
+        </graphics>
+      </transition>
+      <transition id="eps__Truck_drive">
+        <name>
+          <text>eps__Truck_drive</text>
+        </name>
+        <graphics>
+          <position x="700" y="850" />
+        </graphics>
+      </transition>
+      <transition id="startLoading__Ship_startLoading">
+        <name>
+          <text>startLoading__Ship_startLoading</text>
+        </name>
+        <graphics>
+          <position x="850" y="850" />
+        </graphics>
+      </transition>
+      <transition id="depart__Ship_depart">
+        <name>
+          <text>depart__Ship_depart</text>
+        </name>
+        <graphics>
+          <position x="1000" y="850" />
+        </graphics>
+      </transition>
+      <transition id="startShift__Crane_startShift">
+        <name>
+          <text>startShift__Crane_startShift</text>
+        </name>
+        <graphics>
+          <position x="100" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="split__Crane_split">
+        <name>
+          <text>split__Crane_split</text>
+        </name>
+        <graphics>
+          <position x="250" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="join__Crane_join">
+        <name>
+          <text>join__Crane_join</text>
+        </name>
+        <graphics>
+          <position x="400" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="endShift__Crane_endShift">
+        <name>
+          <text>endShift__Crane_endShift</text>
+        </name>
+        <graphics>
+          <position x="550" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift">
+        <name>
+          <text>heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift</text>
+        </name>
+        <graphics>
+          <position x="700" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip">
+        <name>
+          <text>acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip</text>
+        </name>
+        <graphics>
+          <position x="850" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip">
+        <name>
+          <text>syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip">
+        <name>
+          <text>rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip</text>
+        </name>
+        <graphics>
+          <position x="100" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck">
+        <name>
+          <text>acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck</text>
+        </name>
+        <graphics>
+          <position x="250" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck">
+        <name>
+          <text>syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck</text>
+        </name>
+        <graphics>
+          <position x="400" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck">
+        <name>
+          <text>rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck</text>
+        </name>
+        <graphics>
+          <position x="550" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck">
+        <name>
+          <text>acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck</text>
+        </name>
+        <graphics>
+          <position x="700" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay">
+        <name>
+          <text>syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay</text>
+        </name>
+        <graphics>
+          <position x="850" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck">
+        <name>
+          <text>rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1150" />
+        </graphics>
+      </transition>
+      <arc id="a0" source="Container_yard" target="scan__Container_scan" />
+      <arc id="a1" source="lock" target="scan__Container_scan" />
+      <arc id="a2" source="scan__Container_scan" target="Container_scanned" />
+      <arc id="a3" source="scan__Container_scan" target="lock" />
+      <arc id="a4" source="Container_scanned" target="flag__Container_flag" />
+      <arc id="a5" source="lock" target="flag__Container_flag" />
+      <arc id="a6" source="flag__Container_flag" target="Container_held" />
+      <arc id="a7" source="flag__Container_flag" target="lock" />
+      <arc id="a8" source="Container_held" target="reinspect__Container_reinspect" />
+      <arc id="a9" source="lock" target="reinspect__Container_reinspect" />
+      <arc id="a10" source="reinspect__Container_reinspect" target="Container_scanned" />
+      <arc id="a11" source="reinspect__Container_reinspect" target="lock" />
+      <arc id="a12" source="Container_scanned" target="release__Container_release" />
+      <arc id="a13" source="lock" target="release__Container_release" />
+      <arc id="a14" source="release__Container_release" target="Container_cleared" />
+      <arc id="a15" source="release__Container_release" target="lock" />
+      <arc id="a16" source="Truck_loaded" target="eps__Truck_drive" />
+      <arc id="a17" source="lock" target="eps__Truck_drive" />
+      <arc id="a18" source="eps__Truck_drive" target="Truck_arrived" />
+      <arc id="a19" source="eps__Truck_drive" target="lock" />
+      <arc id="a20" source="Ship_berthed" target="startLoading__Ship_startLoading" />
+      <arc id="a21" source="lock" target="startLoading__Ship_startLoading" />
+      <arc id="a22" source="startLoading__Ship_startLoading" target="Ship_loading" />
+      <arc id="a23" source="startLoading__Ship_startLoading" target="lock" />
+      <arc id="a24" source="Ship_loading" target="depart__Ship_depart" />
+      <arc id="a25" source="lock" target="depart__Ship_depart" />
+      <arc id="a26" source="depart__Ship_depart" target="Ship_sailed" />
+      <arc id="a27" source="depart__Ship_depart" target="lock" />
+      <arc id="a28" source="Crane_ready" target="startShift__Crane_startShift" />
+      <arc id="a29" source="lock" target="startShift__Crane_startShift" />
+      <arc id="a30" source="startShift__Crane_startShift" target="Crane_idle" />
+      <arc id="a31" source="startShift__Crane_startShift" target="lock" />
+      <arc id="a32" source="Crane_twinLifting" target="split__Crane_split">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a33" source="lock" target="split__Crane_split" />
+      <arc id="a34" source="split__Crane_split" target="Crane_leading" />
+      <arc id="a35" source="split__Crane_split" target="Crane_assisting" />
+      <arc id="a36" source="split__Crane_split" target="lock" />
+      <arc id="a37" source="Crane_leading" target="join__Crane_join" />
+      <arc id="a38" source="Crane_assisting" target="join__Crane_join" />
+      <arc id="a39" source="lock" target="join__Crane_join" />
+      <arc id="a40" source="join__Crane_join" target="Crane_idle">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a41" source="join__Crane_join" target="lock" />
+      <arc id="a42" source="Crane_idle" target="endShift__Crane_endShift" />
+      <arc id="a43" source="lock" target="endShift__Crane_endShift" />
+      <arc id="a44" source="endShift__Crane_endShift" target="Crane_offDuty" />
+      <arc id="a45" source="endShift__Crane_endShift" target="lock" />
+      <arc id="a46" source="Container_atQuay" target="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" />
+      <arc id="a47" source="Ship_loading" target="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" />
+      <arc id="a48" source="Crane_idle" target="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a49" source="lock" target="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" />
+      <arc id="a50" source="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" target="Container_onShip" />
+      <arc id="a51" source="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" target="Ship_loading" />
+      <arc id="a52" source="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" target="Crane_twinLifting">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a53" source="heavyLift__Container_heavyLift__Ship_heavyLift__Crane_heavyLift" target="lock" />
+      <arc id="a54" source="Ship_loading" target="acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a55" source="Crane_idle" target="acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a56" source="lock" target="acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a57" source="acq__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a58" source="Container_atQuay" target="syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip" />
+      <arc id="a59" source="have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip" />
+      <arc id="a60" source="syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip" target="Container_onShip" />
+      <arc id="a61" source="syh__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip__Container_atQuay__Container_onShip" target="have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a62" source="have__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" />
+      <arc id="a63" source="rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="Ship_loading" />
+      <arc id="a64" source="rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="Crane_idle" />
+      <arc id="a65" source="rel__loadShip__Container_loadShip__Ship_loadShip__Crane_loadShip" target="lock" />
+      <arc id="a66" source="Truck_depot" target="acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a67" source="Crane_idle" target="acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a68" source="lock" target="acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a69" source="acq__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a70" source="Container_cleared" target="syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck" />
+      <arc id="a71" source="have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck" />
+      <arc id="a72" source="syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck" target="Container_onTruck" />
+      <arc id="a73" source="syh__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck__Container_cleared__Container_onTruck" target="have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a74" source="have__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" />
+      <arc id="a75" source="rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="Truck_loaded" />
+      <arc id="a76" source="rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="Crane_idle" />
+      <arc id="a77" source="rel__loadTruck__Container_loadTruck__Truck_loadTruck__Crane_loadTruck" target="lock" />
+      <arc id="a78" source="Truck_arrived" target="acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a79" source="Crane_idle" target="acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a80" source="lock" target="acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a81" source="acq__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a82" source="Container_onTruck" target="syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay" />
+      <arc id="a83" source="have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay" />
+      <arc id="a84" source="syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay" target="Container_atQuay" />
+      <arc id="a85" source="syh__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck__Container_onTruck__Container_atQuay" target="have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a86" source="have__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" />
+      <arc id="a87" source="rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="Truck_end" />
+      <arc id="a88" source="rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="Crane_idle" />
+      <arc id="a89" source="rel__unloadTruck__Container_unloadTruck__Truck_unloadTruck__Crane_unloadTruck" target="lock" />
+    </page>
+  </net>
+</pnml>

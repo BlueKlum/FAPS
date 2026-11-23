@@ -1,0 +1,1273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="metro" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>metro</text>
+    </name>
+    <page id="page0">
+      <place id="Train_depot">
+        <name>
+          <text>Train_depot</text>
+        </name>
+        <graphics>
+          <position x="100" y="100" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="Train_stopped">
+        <name>
+          <text>Train_stopped</text>
+        </name>
+        <graphics>
+          <position x="250" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_doorsOpen">
+        <name>
+          <text>Train_doorsOpen</text>
+        </name>
+        <graphics>
+          <position x="400" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_closing0">
+        <name>
+          <text>Train_closing0</text>
+        </name>
+        <graphics>
+          <position x="550" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_closing1">
+        <name>
+          <text>Train_closing1</text>
+        </name>
+        <graphics>
+          <position x="700" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_closing2">
+        <name>
+          <text>Train_closing2</text>
+        </name>
+        <graphics>
+          <position x="850" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_alarm">
+        <name>
+          <text>Train_alarm</text>
+        </name>
+        <graphics>
+          <position x="1000" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_doorsLocked">
+        <name>
+          <text>Train_doorsLocked</text>
+        </name>
+        <graphics>
+          <position x="1150" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_cleared">
+        <name>
+          <text>Train_cleared</text>
+        </name>
+        <graphics>
+          <position x="1300" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_parked">
+        <name>
+          <text>Train_parked</text>
+        </name>
+        <graphics>
+          <position x="1450" y="100" />
+        </graphics>
+      </place>
+      <place id="Train_final">
+        <name>
+          <text>Train_final</text>
+        </name>
+        <graphics>
+          <position x="1600" y="100" />
+        </graphics>
+      </place>
+      <place id="Track_init">
+        <name>
+          <text>Track_init</text>
+        </name>
+        <graphics>
+          <position x="100" y="250" />
+        </graphics>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+      </place>
+      <place id="Track_free1">
+        <name>
+          <text>Track_free1</text>
+        </name>
+        <graphics>
+          <position x="250" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_free2">
+        <name>
+          <text>Track_free2</text>
+        </name>
+        <graphics>
+          <position x="400" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_free3">
+        <name>
+          <text>Track_free3</text>
+        </name>
+        <graphics>
+          <position x="550" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_stopped1">
+        <name>
+          <text>Track_stopped1</text>
+        </name>
+        <graphics>
+          <position x="700" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_stopped2">
+        <name>
+          <text>Track_stopped2</text>
+        </name>
+        <graphics>
+          <position x="850" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_stopped3">
+        <name>
+          <text>Track_stopped3</text>
+        </name>
+        <graphics>
+          <position x="1000" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_cleared1">
+        <name>
+          <text>Track_cleared1</text>
+        </name>
+        <graphics>
+          <position x="1150" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_cleared2">
+        <name>
+          <text>Track_cleared2</text>
+        </name>
+        <graphics>
+          <position x="1300" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_cleared3">
+        <name>
+          <text>Track_cleared3</text>
+        </name>
+        <graphics>
+          <position x="1450" y="250" />
+        </graphics>
+      </place>
+      <place id="Track_final">
+        <name>
+          <text>Track_final</text>
+        </name>
+        <graphics>
+          <position x="1600" y="250" />
+        </graphics>
+      </place>
+      <place id="Control_init">
+        <name>
+          <text>Control_init</text>
+        </name>
+        <graphics>
+          <position x="100" y="400" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="Control_monitoring">
+        <name>
+          <text>Control_monitoring</text>
+        </name>
+        <graphics>
+          <position x="250" y="400" />
+        </graphics>
+      </place>
+      <place id="Control_alarmRaised">
+        <name>
+          <text>Control_alarmRaised</text>
+        </name>
+        <graphics>
+          <position x="400" y="400" />
+        </graphics>
+      </place>
+      <place id="Control_awaitingSteward">
+        <name>
+          <text>Control_awaitingSteward</text>
+        </name>
+        <graphics>
+          <position x="550" y="400" />
+        </graphics>
+      </place>
+      <place id="Control_final">
+        <name>
+          <text>Control_final</text>
+        </name>
+        <graphics>
+          <position x="700" y="400" />
+        </graphics>
+      </place>
+      <place id="Steward_init">
+        <name>
+          <text>Steward_init</text>
+        </name>
+        <graphics>
+          <position x="850" y="400" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="Steward_patrolling">
+        <name>
+          <text>Steward_patrolling</text>
+        </name>
+        <graphics>
+          <position x="1000" y="400" />
+        </graphics>
+      </place>
+      <place id="Steward_enRoute">
+        <name>
+          <text>Steward_enRoute</text>
+        </name>
+        <graphics>
+          <position x="1150" y="400" />
+        </graphics>
+      </place>
+      <place id="Steward_atTrain">
+        <name>
+          <text>Steward_atTrain</text>
+        </name>
+        <graphics>
+          <position x="1300" y="400" />
+        </graphics>
+      </place>
+      <place id="Steward_final">
+        <name>
+          <text>Steward_final</text>
+        </name>
+        <graphics>
+          <position x="1450" y="400" />
+        </graphics>
+      </place>
+      <place id="Door_init">
+        <name>
+          <text>Door_init</text>
+        </name>
+        <graphics>
+          <position x="1600" y="400" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="Door_locked">
+        <name>
+          <text>Door_locked</text>
+        </name>
+        <graphics>
+          <position x="100" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_frontFree">
+        <name>
+          <text>Door_frontFree</text>
+        </name>
+        <graphics>
+          <position x="250" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_frontBusy">
+        <name>
+          <text>Door_frontBusy</text>
+        </name>
+        <graphics>
+          <position x="400" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_frontClosed">
+        <name>
+          <text>Door_frontClosed</text>
+        </name>
+        <graphics>
+          <position x="550" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_rearFree">
+        <name>
+          <text>Door_rearFree</text>
+        </name>
+        <graphics>
+          <position x="700" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_rearBusy">
+        <name>
+          <text>Door_rearBusy</text>
+        </name>
+        <graphics>
+          <position x="850" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_rearClosed">
+        <name>
+          <text>Door_rearClosed</text>
+        </name>
+        <graphics>
+          <position x="1000" y="550" />
+        </graphics>
+      </place>
+      <place id="Door_final">
+        <name>
+          <text>Door_final</text>
+        </name>
+        <graphics>
+          <position x="1150" y="550" />
+        </graphics>
+      </place>
+      <place id="Passenger_init">
+        <name>
+          <text>Passenger_init</text>
+        </name>
+        <graphics>
+          <position x="1300" y="550" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="Passenger_platform">
+        <name>
+          <text>Passenger_platform</text>
+        </name>
+        <graphics>
+          <position x="1450" y="550" />
+        </graphics>
+      </place>
+      <place id="Passenger_wantIn">
+        <name>
+          <text>Passenger_wantIn</text>
+        </name>
+        <graphics>
+          <position x="1600" y="550" />
+        </graphics>
+      </place>
+      <place id="Passenger_passingIn">
+        <name>
+          <text>Passenger_passingIn</text>
+        </name>
+        <graphics>
+          <position x="100" y="700" />
+        </graphics>
+      </place>
+      <place id="Passenger_onboard">
+        <name>
+          <text>Passenger_onboard</text>
+        </name>
+        <graphics>
+          <position x="250" y="700" />
+        </graphics>
+      </place>
+      <place id="Passenger_wantOut">
+        <name>
+          <text>Passenger_wantOut</text>
+        </name>
+        <graphics>
+          <position x="400" y="700" />
+        </graphics>
+      </place>
+      <place id="Passenger_passingOut">
+        <name>
+          <text>Passenger_passingOut</text>
+        </name>
+        <graphics>
+          <position x="550" y="700" />
+        </graphics>
+      </place>
+      <place id="Passenger_exited">
+        <name>
+          <text>Passenger_exited</text>
+        </name>
+        <graphics>
+          <position x="700" y="700" />
+        </graphics>
+      </place>
+      <place id="Passenger_final">
+        <name>
+          <text>Passenger_final</text>
+        </name>
+        <graphics>
+          <position x="850" y="700" />
+        </graphics>
+      </place>
+      <place id="lock">
+        <name>
+          <text>lock</text>
+        </name>
+        <graphics>
+          <position x="1000" y="700" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="have__approach__Train_approach__Passenger_approach">
+        <name>
+          <text>have__approach__Train_approach__Passenger_approach</text>
+        </name>
+        <graphics>
+          <position x="1150" y="700" />
+        </graphics>
+      </place>
+      <place id="have__open__Train_open__Door_open__Passenger_open">
+        <name>
+          <text>have__open__Train_open__Door_open__Passenger_open</text>
+        </name>
+        <graphics>
+          <position x="1300" y="700" />
+        </graphics>
+      </place>
+      <place id="have__unload__Train_unload__Passenger_unload">
+        <name>
+          <text>have__unload__Train_unload__Passenger_unload</text>
+        </name>
+        <graphics>
+          <position x="1450" y="700" />
+        </graphics>
+      </place>
+      <transition id="warn__Train_warn">
+        <name>
+          <text>warn__Train_warn</text>
+        </name>
+        <graphics>
+          <position x="100" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Track_setup">
+        <name>
+          <text>eps__Track_setup</text>
+        </name>
+        <graphics>
+          <position x="250" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Control_onDuty">
+        <name>
+          <text>eps__Control_onDuty</text>
+        </name>
+        <graphics>
+          <position x="400" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Steward_onDuty">
+        <name>
+          <text>eps__Steward_onDuty</text>
+        </name>
+        <graphics>
+          <position x="550" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="arriveAtTrain__Steward_arriveAtTrain">
+        <name>
+          <text>arriveAtTrain__Steward_arriveAtTrain</text>
+        </name>
+        <graphics>
+          <position x="700" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Door_install">
+        <name>
+          <text>eps__Door_install</text>
+        </name>
+        <graphics>
+          <position x="850" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Passenger_arrive">
+        <name>
+          <text>eps__Passenger_arrive</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Passenger_stepBack">
+        <name>
+          <text>eps__Passenger_stepBack</text>
+        </name>
+        <graphics>
+          <position x="1150" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="eps__Passenger_stayOn">
+        <name>
+          <text>eps__Passenger_stayOn</text>
+        </name>
+        <graphics>
+          <position x="1300" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="leaveStation__Passenger_leaveStation">
+        <name>
+          <text>leaveStation__Passenger_leaveStation</text>
+        </name>
+        <graphics>
+          <position x="1450" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="acq__approach__Train_approach__Passenger_approach">
+        <name>
+          <text>acq__approach__Train_approach__Passenger_approach</text>
+        </name>
+        <graphics>
+          <position x="1600" y="1000" />
+        </graphics>
+      </transition>
+      <transition id="syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn">
+        <name>
+          <text>syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn</text>
+        </name>
+        <graphics>
+          <position x="100" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="rel__approach__Train_approach__Passenger_approach">
+        <name>
+          <text>rel__approach__Train_approach__Passenger_approach</text>
+        </name>
+        <graphics>
+          <position x="250" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="callSteward__Control_callSteward__Steward_callSteward">
+        <name>
+          <text>callSteward__Control_callSteward__Steward_callSteward</text>
+        </name>
+        <graphics>
+          <position x="400" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor0__Door_closeDoorFront">
+        <name>
+          <text>closeDoor__Train_closeDoor0__Door_closeDoorFront</text>
+        </name>
+        <graphics>
+          <position x="550" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor0__Door_closeDoorRear">
+        <name>
+          <text>closeDoor__Train_closeDoor0__Door_closeDoorRear</text>
+        </name>
+        <graphics>
+          <position x="700" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor1__Door_closeDoorFront">
+        <name>
+          <text>closeDoor__Train_closeDoor1__Door_closeDoorFront</text>
+        </name>
+        <graphics>
+          <position x="850" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor1__Door_closeDoorRear">
+        <name>
+          <text>closeDoor__Train_closeDoor1__Door_closeDoorRear</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor2__Door_closeDoorFront">
+        <name>
+          <text>closeDoor__Train_closeDoor2__Door_closeDoorFront</text>
+        </name>
+        <graphics>
+          <position x="1150" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="closeDoor__Train_closeDoor2__Door_closeDoorRear">
+        <name>
+          <text>closeDoor__Train_closeDoor2__Door_closeDoorRear</text>
+        </name>
+        <graphics>
+          <position x="1300" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="dispatch__Train_dispatch__Track_dispatch__Control_dispatch">
+        <name>
+          <text>dispatch__Train_dispatch__Track_dispatch__Control_dispatch</text>
+        </name>
+        <graphics>
+          <position x="1450" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront">
+        <name>
+          <text>doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront</text>
+        </name>
+        <graphics>
+          <position x="1600" y="1150" />
+        </graphics>
+      </transition>
+      <transition id="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear">
+        <name>
+          <text>doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear</text>
+        </name>
+        <graphics>
+          <position x="100" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture">
+        <name>
+          <text>grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture</text>
+        </name>
+        <graphics>
+          <position x="250" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture">
+        <name>
+          <text>grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture</text>
+        </name>
+        <graphics>
+          <position x="400" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture">
+        <name>
+          <text>grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture</text>
+        </name>
+        <graphics>
+          <position x="550" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="lockDoors__Train_lockDoors0__Door_lockDoors">
+        <name>
+          <text>lockDoors__Train_lockDoors0__Door_lockDoors</text>
+        </name>
+        <graphics>
+          <position x="700" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="lockDoors__Train_lockDoors1__Door_lockDoors">
+        <name>
+          <text>lockDoors__Train_lockDoors1__Door_lockDoors</text>
+        </name>
+        <graphics>
+          <position x="850" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="lockDoors__Train_lockDoors2__Door_lockDoors">
+        <name>
+          <text>lockDoors__Train_lockDoors2__Door_lockDoors</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="move__Train_move__Track_move1">
+        <name>
+          <text>move__Train_move__Track_move1</text>
+        </name>
+        <graphics>
+          <position x="1150" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="move__Train_move__Track_move2">
+        <name>
+          <text>move__Train_move__Track_move2</text>
+        </name>
+        <graphics>
+          <position x="1300" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="move__Train_move__Track_move3">
+        <name>
+          <text>move__Train_move__Track_move3</text>
+        </name>
+        <graphics>
+          <position x="1450" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="obstructed__Train_obstructed0__Door_obstructedFront">
+        <name>
+          <text>obstructed__Train_obstructed0__Door_obstructedFront</text>
+        </name>
+        <graphics>
+          <position x="1600" y="1300" />
+        </graphics>
+      </transition>
+      <transition id="obstructed__Train_obstructed0__Door_obstructedRear">
+        <name>
+          <text>obstructed__Train_obstructed0__Door_obstructedRear</text>
+        </name>
+        <graphics>
+          <position x="100" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="obstructed__Train_obstructed1__Door_obstructedFront">
+        <name>
+          <text>obstructed__Train_obstructed1__Door_obstructedFront</text>
+        </name>
+        <graphics>
+          <position x="250" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="obstructed__Train_obstructed1__Door_obstructedRear">
+        <name>
+          <text>obstructed__Train_obstructed1__Door_obstructedRear</text>
+        </name>
+        <graphics>
+          <position x="400" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="acq__open__Train_open__Door_open__Passenger_open">
+        <name>
+          <text>acq__open__Train_open__Door_open__Passenger_open</text>
+        </name>
+        <graphics>
+          <position x="550" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut">
+        <name>
+          <text>syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut</text>
+        </name>
+        <graphics>
+          <position x="700" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="rel__open__Train_open__Door_open__Passenger_open">
+        <name>
+          <text>rel__open__Train_open__Door_open__Passenger_open</text>
+        </name>
+        <graphics>
+          <position x="850" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="pass__Door_passFront__Passenger_passIn">
+        <name>
+          <text>pass__Door_passFront__Passenger_passIn</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="pass__Door_passFront__Passenger_passOut">
+        <name>
+          <text>pass__Door_passFront__Passenger_passOut</text>
+        </name>
+        <graphics>
+          <position x="1150" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="pass__Door_passRear__Passenger_passIn">
+        <name>
+          <text>pass__Door_passRear__Passenger_passIn</text>
+        </name>
+        <graphics>
+          <position x="1300" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="pass__Door_passRear__Passenger_passOut">
+        <name>
+          <text>pass__Door_passRear__Passenger_passOut</text>
+        </name>
+        <graphics>
+          <position x="1450" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate">
+        <name>
+          <text>reactivate__Train_reactivate__Control_reactivate__Steward_reactivate</text>
+        </name>
+        <graphics>
+          <position x="1600" y="1450" />
+        </graphics>
+      </transition>
+      <transition id="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown">
+        <name>
+          <text>shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown</text>
+        </name>
+        <graphics>
+          <position x="100" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="stepIn__Door_stepInFront__Passenger_stepInBoard">
+        <name>
+          <text>stepIn__Door_stepInFront__Passenger_stepInBoard</text>
+        </name>
+        <graphics>
+          <position x="250" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="stepIn__Door_stepInFront__Passenger_stepInAlight">
+        <name>
+          <text>stepIn__Door_stepInFront__Passenger_stepInAlight</text>
+        </name>
+        <graphics>
+          <position x="400" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="stepIn__Door_stepInRear__Passenger_stepInBoard">
+        <name>
+          <text>stepIn__Door_stepInRear__Passenger_stepInBoard</text>
+        </name>
+        <graphics>
+          <position x="550" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="stepIn__Door_stepInRear__Passenger_stepInAlight">
+        <name>
+          <text>stepIn__Door_stepInRear__Passenger_stepInAlight</text>
+        </name>
+        <graphics>
+          <position x="700" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="acq__unload__Train_unload__Passenger_unload">
+        <name>
+          <text>acq__unload__Train_unload__Passenger_unload</text>
+        </name>
+        <graphics>
+          <position x="850" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited">
+        <name>
+          <text>syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited</text>
+        </name>
+        <graphics>
+          <position x="1000" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="rel__unload__Train_unload__Passenger_unload">
+        <name>
+          <text>rel__unload__Train_unload__Passenger_unload</text>
+        </name>
+        <graphics>
+          <position x="1150" y="1600" />
+        </graphics>
+      </transition>
+      <transition id="withdraw__Train_withdraw__Track_withdraw__Control_withdraw">
+        <name>
+          <text>withdraw__Train_withdraw__Track_withdraw__Control_withdraw</text>
+        </name>
+        <graphics>
+          <position x="1300" y="1600" />
+        </graphics>
+      </transition>
+      <arc id="a0" source="Train_doorsOpen" target="warn__Train_warn" />
+      <arc id="a1" source="lock" target="warn__Train_warn" />
+      <arc id="a2" source="warn__Train_warn" target="Train_closing0" />
+      <arc id="a3" source="warn__Train_warn" target="lock" />
+      <arc id="a4" source="Track_init" target="eps__Track_setup">
+        <inscription>
+          <text>3</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="lock" target="eps__Track_setup" />
+      <arc id="a6" source="eps__Track_setup" target="Track_free1" />
+      <arc id="a7" source="eps__Track_setup" target="Track_free2" />
+      <arc id="a8" source="eps__Track_setup" target="Track_free3" />
+      <arc id="a9" source="eps__Track_setup" target="lock" />
+      <arc id="a10" source="Control_init" target="eps__Control_onDuty" />
+      <arc id="a11" source="lock" target="eps__Control_onDuty" />
+      <arc id="a12" source="eps__Control_onDuty" target="Control_monitoring" />
+      <arc id="a13" source="eps__Control_onDuty" target="lock" />
+      <arc id="a14" source="Steward_init" target="eps__Steward_onDuty" />
+      <arc id="a15" source="lock" target="eps__Steward_onDuty" />
+      <arc id="a16" source="eps__Steward_onDuty" target="Steward_patrolling" />
+      <arc id="a17" source="eps__Steward_onDuty" target="lock" />
+      <arc id="a18" source="Steward_enRoute" target="arriveAtTrain__Steward_arriveAtTrain" />
+      <arc id="a19" source="lock" target="arriveAtTrain__Steward_arriveAtTrain" />
+      <arc id="a20" source="arriveAtTrain__Steward_arriveAtTrain" target="Steward_atTrain" />
+      <arc id="a21" source="arriveAtTrain__Steward_arriveAtTrain" target="lock" />
+      <arc id="a22" source="Door_init" target="eps__Door_install">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="lock" target="eps__Door_install" />
+      <arc id="a24" source="eps__Door_install" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a25" source="eps__Door_install" target="lock" />
+      <arc id="a26" source="Passenger_init" target="eps__Passenger_arrive" />
+      <arc id="a27" source="lock" target="eps__Passenger_arrive" />
+      <arc id="a28" source="eps__Passenger_arrive" target="Passenger_platform" />
+      <arc id="a29" source="eps__Passenger_arrive" target="lock" />
+      <arc id="a30" source="Passenger_wantIn" target="eps__Passenger_stepBack" />
+      <arc id="a31" source="lock" target="eps__Passenger_stepBack" />
+      <arc id="a32" source="eps__Passenger_stepBack" target="Passenger_platform" />
+      <arc id="a33" source="eps__Passenger_stepBack" target="lock" />
+      <arc id="a34" source="Passenger_wantOut" target="eps__Passenger_stayOn" />
+      <arc id="a35" source="lock" target="eps__Passenger_stayOn" />
+      <arc id="a36" source="eps__Passenger_stayOn" target="Passenger_onboard" />
+      <arc id="a37" source="eps__Passenger_stayOn" target="lock" />
+      <arc id="a38" source="Passenger_platform" target="leaveStation__Passenger_leaveStation" />
+      <arc id="a39" source="lock" target="leaveStation__Passenger_leaveStation" />
+      <arc id="a40" source="leaveStation__Passenger_leaveStation" target="Passenger_exited" />
+      <arc id="a41" source="leaveStation__Passenger_leaveStation" target="lock" />
+      <arc id="a42" source="Train_doorsOpen" target="acq__approach__Train_approach__Passenger_approach" />
+      <arc id="a43" source="lock" target="acq__approach__Train_approach__Passenger_approach" />
+      <arc id="a44" source="acq__approach__Train_approach__Passenger_approach" target="have__approach__Train_approach__Passenger_approach" />
+      <arc id="a45" source="Passenger_platform" target="syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn" />
+      <arc id="a46" source="have__approach__Train_approach__Passenger_approach" target="syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn" />
+      <arc id="a47" source="syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn" target="Passenger_wantIn" />
+      <arc id="a48" source="syh__approach__Train_approach__Passenger_approach__Passenger_platform__Passenger_wantIn" target="have__approach__Train_approach__Passenger_approach" />
+      <arc id="a49" source="have__approach__Train_approach__Passenger_approach" target="rel__approach__Train_approach__Passenger_approach" />
+      <arc id="a50" source="rel__approach__Train_approach__Passenger_approach" target="Train_doorsOpen" />
+      <arc id="a51" source="rel__approach__Train_approach__Passenger_approach" target="lock" />
+      <arc id="a52" source="Control_alarmRaised" target="callSteward__Control_callSteward__Steward_callSteward" />
+      <arc id="a53" source="Steward_patrolling" target="callSteward__Control_callSteward__Steward_callSteward" />
+      <arc id="a54" source="lock" target="callSteward__Control_callSteward__Steward_callSteward" />
+      <arc id="a55" source="callSteward__Control_callSteward__Steward_callSteward" target="Control_awaitingSteward" />
+      <arc id="a56" source="callSteward__Control_callSteward__Steward_callSteward" target="Steward_enRoute" />
+      <arc id="a57" source="callSteward__Control_callSteward__Steward_callSteward" target="lock" />
+      <arc id="a58" source="Train_closing0" target="closeDoor__Train_closeDoor0__Door_closeDoorFront" />
+      <arc id="a59" source="Door_frontFree" target="closeDoor__Train_closeDoor0__Door_closeDoorFront" />
+      <arc id="a60" source="lock" target="closeDoor__Train_closeDoor0__Door_closeDoorFront" />
+      <arc id="a61" source="closeDoor__Train_closeDoor0__Door_closeDoorFront" target="Train_closing0" />
+      <arc id="a62" source="closeDoor__Train_closeDoor0__Door_closeDoorFront" target="Door_frontClosed" />
+      <arc id="a63" source="closeDoor__Train_closeDoor0__Door_closeDoorFront" target="lock" />
+      <arc id="a64" source="Train_closing0" target="closeDoor__Train_closeDoor0__Door_closeDoorRear" />
+      <arc id="a65" source="Door_rearFree" target="closeDoor__Train_closeDoor0__Door_closeDoorRear" />
+      <arc id="a66" source="lock" target="closeDoor__Train_closeDoor0__Door_closeDoorRear" />
+      <arc id="a67" source="closeDoor__Train_closeDoor0__Door_closeDoorRear" target="Train_closing0" />
+      <arc id="a68" source="closeDoor__Train_closeDoor0__Door_closeDoorRear" target="Door_rearClosed" />
+      <arc id="a69" source="closeDoor__Train_closeDoor0__Door_closeDoorRear" target="lock" />
+      <arc id="a70" source="Train_closing1" target="closeDoor__Train_closeDoor1__Door_closeDoorFront" />
+      <arc id="a71" source="Door_frontFree" target="closeDoor__Train_closeDoor1__Door_closeDoorFront" />
+      <arc id="a72" source="lock" target="closeDoor__Train_closeDoor1__Door_closeDoorFront" />
+      <arc id="a73" source="closeDoor__Train_closeDoor1__Door_closeDoorFront" target="Train_closing1" />
+      <arc id="a74" source="closeDoor__Train_closeDoor1__Door_closeDoorFront" target="Door_frontClosed" />
+      <arc id="a75" source="closeDoor__Train_closeDoor1__Door_closeDoorFront" target="lock" />
+      <arc id="a76" source="Train_closing1" target="closeDoor__Train_closeDoor1__Door_closeDoorRear" />
+      <arc id="a77" source="Door_rearFree" target="closeDoor__Train_closeDoor1__Door_closeDoorRear" />
+      <arc id="a78" source="lock" target="closeDoor__Train_closeDoor1__Door_closeDoorRear" />
+      <arc id="a79" source="closeDoor__Train_closeDoor1__Door_closeDoorRear" target="Train_closing1" />
+      <arc id="a80" source="closeDoor__Train_closeDoor1__Door_closeDoorRear" target="Door_rearClosed" />
+      <arc id="a81" source="closeDoor__Train_closeDoor1__Door_closeDoorRear" target="lock" />
+      <arc id="a82" source="Train_closing2" target="closeDoor__Train_closeDoor2__Door_closeDoorFront" />
+      <arc id="a83" source="Door_frontFree" target="closeDoor__Train_closeDoor2__Door_closeDoorFront" />
+      <arc id="a84" source="lock" target="closeDoor__Train_closeDoor2__Door_closeDoorFront" />
+      <arc id="a85" source="closeDoor__Train_closeDoor2__Door_closeDoorFront" target="Train_closing2" />
+      <arc id="a86" source="closeDoor__Train_closeDoor2__Door_closeDoorFront" target="Door_frontClosed" />
+      <arc id="a87" source="closeDoor__Train_closeDoor2__Door_closeDoorFront" target="lock" />
+      <arc id="a88" source="Train_closing2" target="closeDoor__Train_closeDoor2__Door_closeDoorRear" />
+      <arc id="a89" source="Door_rearFree" target="closeDoor__Train_closeDoor2__Door_closeDoorRear" />
+      <arc id="a90" source="lock" target="closeDoor__Train_closeDoor2__Door_closeDoorRear" />
+      <arc id="a91" source="closeDoor__Train_closeDoor2__Door_closeDoorRear" target="Train_closing2" />
+      <arc id="a92" source="closeDoor__Train_closeDoor2__Door_closeDoorRear" target="Door_rearClosed" />
+      <arc id="a93" source="closeDoor__Train_closeDoor2__Door_closeDoorRear" target="lock" />
+      <arc id="a94" source="Train_depot" target="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" />
+      <arc id="a95" source="Track_free1" target="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" />
+      <arc id="a96" source="Control_monitoring" target="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" />
+      <arc id="a97" source="lock" target="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" />
+      <arc id="a98" source="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" target="Train_stopped" />
+      <arc id="a99" source="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" target="Track_stopped1" />
+      <arc id="a100" source="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" target="Control_monitoring" />
+      <arc id="a101" source="dispatch__Train_dispatch__Track_dispatch__Control_dispatch" target="lock" />
+      <arc id="a102" source="Train_closing2" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" />
+      <arc id="a103" source="Control_monitoring" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" />
+      <arc id="a104" source="Door_frontBusy" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" />
+      <arc id="a105" source="lock" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" />
+      <arc id="a106" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" target="Train_alarm" />
+      <arc id="a107" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" target="Control_alarmRaised" />
+      <arc id="a108" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" target="Door_frontBusy" />
+      <arc id="a109" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmFront" target="lock" />
+      <arc id="a110" source="Train_closing2" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" />
+      <arc id="a111" source="Control_monitoring" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" />
+      <arc id="a112" source="Door_rearBusy" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" />
+      <arc id="a113" source="lock" target="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" />
+      <arc id="a114" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" target="Train_alarm" />
+      <arc id="a115" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" target="Control_alarmRaised" />
+      <arc id="a116" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" target="Door_rearBusy" />
+      <arc id="a117" source="doorAlarm__Train_doorAlarm__Control_doorAlarm__Door_doorAlarmRear" target="lock" />
+      <arc id="a118" source="Train_doorsLocked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" />
+      <arc id="a119" source="Track_stopped1" target="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" />
+      <arc id="a120" source="Door_locked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a121" source="lock" target="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" />
+      <arc id="a122" source="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" target="Train_cleared" />
+      <arc id="a123" source="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" target="Track_cleared1" />
+      <arc id="a124" source="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a125" source="grantDeparture__Train_grantDeparture__Track_grantDeparture1__Door_grantDeparture" target="lock" />
+      <arc id="a126" source="Train_doorsLocked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" />
+      <arc id="a127" source="Track_stopped2" target="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" />
+      <arc id="a128" source="Door_locked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a129" source="lock" target="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" />
+      <arc id="a130" source="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" target="Train_cleared" />
+      <arc id="a131" source="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" target="Track_cleared2" />
+      <arc id="a132" source="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a133" source="grantDeparture__Train_grantDeparture__Track_grantDeparture2__Door_grantDeparture" target="lock" />
+      <arc id="a134" source="Train_doorsLocked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" />
+      <arc id="a135" source="Track_stopped3" target="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" />
+      <arc id="a136" source="Door_locked" target="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a137" source="lock" target="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" />
+      <arc id="a138" source="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" target="Train_cleared" />
+      <arc id="a139" source="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" target="Track_cleared3" />
+      <arc id="a140" source="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a141" source="grantDeparture__Train_grantDeparture__Track_grantDeparture3__Door_grantDeparture" target="lock" />
+      <arc id="a142" source="Train_closing0" target="lockDoors__Train_lockDoors0__Door_lockDoors" />
+      <arc id="a143" source="Door_frontClosed" target="lockDoors__Train_lockDoors0__Door_lockDoors" />
+      <arc id="a144" source="Door_rearClosed" target="lockDoors__Train_lockDoors0__Door_lockDoors" />
+      <arc id="a145" source="lock" target="lockDoors__Train_lockDoors0__Door_lockDoors" />
+      <arc id="a146" source="lockDoors__Train_lockDoors0__Door_lockDoors" target="Train_doorsLocked" />
+      <arc id="a147" source="lockDoors__Train_lockDoors0__Door_lockDoors" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a148" source="lockDoors__Train_lockDoors0__Door_lockDoors" target="lock" />
+      <arc id="a149" source="Train_closing1" target="lockDoors__Train_lockDoors1__Door_lockDoors" />
+      <arc id="a150" source="Door_frontClosed" target="lockDoors__Train_lockDoors1__Door_lockDoors" />
+      <arc id="a151" source="Door_rearClosed" target="lockDoors__Train_lockDoors1__Door_lockDoors" />
+      <arc id="a152" source="lock" target="lockDoors__Train_lockDoors1__Door_lockDoors" />
+      <arc id="a153" source="lockDoors__Train_lockDoors1__Door_lockDoors" target="Train_doorsLocked" />
+      <arc id="a154" source="lockDoors__Train_lockDoors1__Door_lockDoors" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a155" source="lockDoors__Train_lockDoors1__Door_lockDoors" target="lock" />
+      <arc id="a156" source="Train_closing2" target="lockDoors__Train_lockDoors2__Door_lockDoors" />
+      <arc id="a157" source="Door_frontClosed" target="lockDoors__Train_lockDoors2__Door_lockDoors" />
+      <arc id="a158" source="Door_rearClosed" target="lockDoors__Train_lockDoors2__Door_lockDoors" />
+      <arc id="a159" source="lock" target="lockDoors__Train_lockDoors2__Door_lockDoors" />
+      <arc id="a160" source="lockDoors__Train_lockDoors2__Door_lockDoors" target="Train_doorsLocked" />
+      <arc id="a161" source="lockDoors__Train_lockDoors2__Door_lockDoors" target="Door_locked">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a162" source="lockDoors__Train_lockDoors2__Door_lockDoors" target="lock" />
+      <arc id="a163" source="Train_cleared" target="move__Train_move__Track_move1" />
+      <arc id="a164" source="Track_cleared1" target="move__Train_move__Track_move1" />
+      <arc id="a165" source="Track_free2" target="move__Train_move__Track_move1" />
+      <arc id="a166" source="lock" target="move__Train_move__Track_move1" />
+      <arc id="a167" source="move__Train_move__Track_move1" target="Train_stopped" />
+      <arc id="a168" source="move__Train_move__Track_move1" target="Track_free1" />
+      <arc id="a169" source="move__Train_move__Track_move1" target="Track_stopped2" />
+      <arc id="a170" source="move__Train_move__Track_move1" target="lock" />
+      <arc id="a171" source="Train_cleared" target="move__Train_move__Track_move2" />
+      <arc id="a172" source="Track_cleared2" target="move__Train_move__Track_move2" />
+      <arc id="a173" source="Track_free3" target="move__Train_move__Track_move2" />
+      <arc id="a174" source="lock" target="move__Train_move__Track_move2" />
+      <arc id="a175" source="move__Train_move__Track_move2" target="Train_stopped" />
+      <arc id="a176" source="move__Train_move__Track_move2" target="Track_free2" />
+      <arc id="a177" source="move__Train_move__Track_move2" target="Track_stopped3" />
+      <arc id="a178" source="move__Train_move__Track_move2" target="lock" />
+      <arc id="a179" source="Train_cleared" target="move__Train_move__Track_move3" />
+      <arc id="a180" source="Track_cleared3" target="move__Train_move__Track_move3" />
+      <arc id="a181" source="Track_free1" target="move__Train_move__Track_move3" />
+      <arc id="a182" source="lock" target="move__Train_move__Track_move3" />
+      <arc id="a183" source="move__Train_move__Track_move3" target="Train_stopped" />
+      <arc id="a184" source="move__Train_move__Track_move3" target="Track_free3" />
+      <arc id="a185" source="move__Train_move__Track_move3" target="Track_stopped1" />
+      <arc id="a186" source="move__Train_move__Track_move3" target="lock" />
+      <arc id="a187" source="Train_closing0" target="obstructed__Train_obstructed0__Door_obstructedFront" />
+      <arc id="a188" source="Door_frontBusy" target="obstructed__Train_obstructed0__Door_obstructedFront" />
+      <arc id="a189" source="lock" target="obstructed__Train_obstructed0__Door_obstructedFront" />
+      <arc id="a190" source="obstructed__Train_obstructed0__Door_obstructedFront" target="Train_closing1" />
+      <arc id="a191" source="obstructed__Train_obstructed0__Door_obstructedFront" target="Door_frontBusy" />
+      <arc id="a192" source="obstructed__Train_obstructed0__Door_obstructedFront" target="lock" />
+      <arc id="a193" source="Train_closing0" target="obstructed__Train_obstructed0__Door_obstructedRear" />
+      <arc id="a194" source="Door_rearBusy" target="obstructed__Train_obstructed0__Door_obstructedRear" />
+      <arc id="a195" source="lock" target="obstructed__Train_obstructed0__Door_obstructedRear" />
+      <arc id="a196" source="obstructed__Train_obstructed0__Door_obstructedRear" target="Train_closing1" />
+      <arc id="a197" source="obstructed__Train_obstructed0__Door_obstructedRear" target="Door_rearBusy" />
+      <arc id="a198" source="obstructed__Train_obstructed0__Door_obstructedRear" target="lock" />
+      <arc id="a199" source="Train_closing1" target="obstructed__Train_obstructed1__Door_obstructedFront" />
+      <arc id="a200" source="Door_frontBusy" target="obstructed__Train_obstructed1__Door_obstructedFront" />
+      <arc id="a201" source="lock" target="obstructed__Train_obstructed1__Door_obstructedFront" />
+      <arc id="a202" source="obstructed__Train_obstructed1__Door_obstructedFront" target="Train_closing2" />
+      <arc id="a203" source="obstructed__Train_obstructed1__Door_obstructedFront" target="Door_frontBusy" />
+      <arc id="a204" source="obstructed__Train_obstructed1__Door_obstructedFront" target="lock" />
+      <arc id="a205" source="Train_closing1" target="obstructed__Train_obstructed1__Door_obstructedRear" />
+      <arc id="a206" source="Door_rearBusy" target="obstructed__Train_obstructed1__Door_obstructedRear" />
+      <arc id="a207" source="lock" target="obstructed__Train_obstructed1__Door_obstructedRear" />
+      <arc id="a208" source="obstructed__Train_obstructed1__Door_obstructedRear" target="Train_closing2" />
+      <arc id="a209" source="obstructed__Train_obstructed1__Door_obstructedRear" target="Door_rearBusy" />
+      <arc id="a210" source="obstructed__Train_obstructed1__Door_obstructedRear" target="lock" />
+      <arc id="a211" source="Train_stopped" target="acq__open__Train_open__Door_open__Passenger_open" />
+      <arc id="a212" source="Door_locked" target="acq__open__Train_open__Door_open__Passenger_open">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a213" source="lock" target="acq__open__Train_open__Door_open__Passenger_open" />
+      <arc id="a214" source="acq__open__Train_open__Door_open__Passenger_open" target="have__open__Train_open__Door_open__Passenger_open" />
+      <arc id="a215" source="Passenger_onboard" target="syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut" />
+      <arc id="a216" source="have__open__Train_open__Door_open__Passenger_open" target="syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut" />
+      <arc id="a217" source="syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut" target="Passenger_wantOut" />
+      <arc id="a218" source="syh__open__Train_open__Door_open__Passenger_open__Passenger_onboard__Passenger_wantOut" target="have__open__Train_open__Door_open__Passenger_open" />
+      <arc id="a219" source="have__open__Train_open__Door_open__Passenger_open" target="rel__open__Train_open__Door_open__Passenger_open" />
+      <arc id="a220" source="rel__open__Train_open__Door_open__Passenger_open" target="Train_doorsOpen" />
+      <arc id="a221" source="rel__open__Train_open__Door_open__Passenger_open" target="Door_frontFree" />
+      <arc id="a222" source="rel__open__Train_open__Door_open__Passenger_open" target="Door_rearFree" />
+      <arc id="a223" source="rel__open__Train_open__Door_open__Passenger_open" target="lock" />
+      <arc id="a224" source="Door_frontBusy" target="pass__Door_passFront__Passenger_passIn" />
+      <arc id="a225" source="Passenger_passingIn" target="pass__Door_passFront__Passenger_passIn" />
+      <arc id="a226" source="lock" target="pass__Door_passFront__Passenger_passIn" />
+      <arc id="a227" source="pass__Door_passFront__Passenger_passIn" target="Door_frontFree" />
+      <arc id="a228" source="pass__Door_passFront__Passenger_passIn" target="Passenger_onboard" />
+      <arc id="a229" source="pass__Door_passFront__Passenger_passIn" target="lock" />
+      <arc id="a230" source="Door_frontBusy" target="pass__Door_passFront__Passenger_passOut" />
+      <arc id="a231" source="Passenger_passingOut" target="pass__Door_passFront__Passenger_passOut" />
+      <arc id="a232" source="lock" target="pass__Door_passFront__Passenger_passOut" />
+      <arc id="a233" source="pass__Door_passFront__Passenger_passOut" target="Door_frontFree" />
+      <arc id="a234" source="pass__Door_passFront__Passenger_passOut" target="Passenger_platform" />
+      <arc id="a235" source="pass__Door_passFront__Passenger_passOut" target="lock" />
+      <arc id="a236" source="Door_rearBusy" target="pass__Door_passRear__Passenger_passIn" />
+      <arc id="a237" source="Passenger_passingIn" target="pass__Door_passRear__Passenger_passIn" />
+      <arc id="a238" source="lock" target="pass__Door_passRear__Passenger_passIn" />
+      <arc id="a239" source="pass__Door_passRear__Passenger_passIn" target="Door_rearFree" />
+      <arc id="a240" source="pass__Door_passRear__Passenger_passIn" target="Passenger_onboard" />
+      <arc id="a241" source="pass__Door_passRear__Passenger_passIn" target="lock" />
+      <arc id="a242" source="Door_rearBusy" target="pass__Door_passRear__Passenger_passOut" />
+      <arc id="a243" source="Passenger_passingOut" target="pass__Door_passRear__Passenger_passOut" />
+      <arc id="a244" source="lock" target="pass__Door_passRear__Passenger_passOut" />
+      <arc id="a245" source="pass__Door_passRear__Passenger_passOut" target="Door_rearFree" />
+      <arc id="a246" source="pass__Door_passRear__Passenger_passOut" target="Passenger_platform" />
+      <arc id="a247" source="pass__Door_passRear__Passenger_passOut" target="lock" />
+      <arc id="a248" source="Train_alarm" target="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" />
+      <arc id="a249" source="Control_awaitingSteward" target="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" />
+      <arc id="a250" source="Steward_atTrain" target="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" />
+      <arc id="a251" source="lock" target="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" />
+      <arc id="a252" source="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" target="Train_closing0" />
+      <arc id="a253" source="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" target="Control_monitoring" />
+      <arc id="a254" source="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" target="Steward_patrolling" />
+      <arc id="a255" source="reactivate__Train_reactivate__Control_reactivate__Steward_reactivate" target="lock" />
+      <arc id="a256" source="Train_parked" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a257" source="Track_free1" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a258" source="Track_free2" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a259" source="Track_free3" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a260" source="Control_monitoring" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a261" source="Steward_patrolling" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a262" source="Door_locked" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a263" source="Passenger_exited" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a264" source="lock" target="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" />
+      <arc id="a265" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Train_final" />
+      <arc id="a266" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Track_final">
+        <inscription>
+          <text>3</text>
+        </inscription>
+      </arc>
+      <arc id="a267" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Control_final" />
+      <arc id="a268" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Steward_final" />
+      <arc id="a269" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Door_final">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a270" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="Passenger_final">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a271" source="shutdown__Train_shutdown__Track_shutdown__Control_shutdown__Steward_shutdown__Door_shutdown__Passenger_shutdown" target="lock" />
+      <arc id="a272" source="Door_frontFree" target="stepIn__Door_stepInFront__Passenger_stepInBoard" />
+      <arc id="a273" source="Passenger_wantIn" target="stepIn__Door_stepInFront__Passenger_stepInBoard" />
+      <arc id="a274" source="lock" target="stepIn__Door_stepInFront__Passenger_stepInBoard" />
+      <arc id="a275" source="stepIn__Door_stepInFront__Passenger_stepInBoard" target="Door_frontBusy" />
+      <arc id="a276" source="stepIn__Door_stepInFront__Passenger_stepInBoard" target="Passenger_passingIn" />
+      <arc id="a277" source="stepIn__Door_stepInFront__Passenger_stepInBoard" target="lock" />
+      <arc id="a278" source="Door_frontFree" target="stepIn__Door_stepInFront__Passenger_stepInAlight" />
+      <arc id="a279" source="Passenger_wantOut" target="stepIn__Door_stepInFront__Passenger_stepInAlight" />
+      <arc id="a280" source="lock" target="stepIn__Door_stepInFront__Passenger_stepInAlight" />
+      <arc id="a281" source="stepIn__Door_stepInFront__Passenger_stepInAlight" target="Door_frontBusy" />
+      <arc id="a282" source="stepIn__Door_stepInFront__Passenger_stepInAlight" target="Passenger_passingOut" />
+      <arc id="a283" source="stepIn__Door_stepInFront__Passenger_stepInAlight" target="lock" />
+      <arc id="a284" source="Door_rearFree" target="stepIn__Door_stepInRear__Passenger_stepInBoard" />
+      <arc id="a285" source="Passenger_wantIn" target="stepIn__Door_stepInRear__Passenger_stepInBoard" />
+      <arc id="a286" source="lock" target="stepIn__Door_stepInRear__Passenger_stepInBoard" />
+      <arc id="a287" source="stepIn__Door_stepInRear__Passenger_stepInBoard" target="Door_rearBusy" />
+      <arc id="a288" source="stepIn__Door_stepInRear__Passenger_stepInBoard" target="Passenger_passingIn" />
+      <arc id="a289" source="stepIn__Door_stepInRear__Passenger_stepInBoard" target="lock" />
+      <arc id="a290" source="Door_rearFree" target="stepIn__Door_stepInRear__Passenger_stepInAlight" />
+      <arc id="a291" source="Passenger_wantOut" target="stepIn__Door_stepInRear__Passenger_stepInAlight" />
+      <arc id="a292" source="lock" target="stepIn__Door_stepInRear__Passenger_stepInAlight" />
+      <arc id="a293" source="stepIn__Door_stepInRear__Passenger_stepInAlight" target="Door_rearBusy" />
+      <arc id="a294" source="stepIn__Door_stepInRear__Passenger_stepInAlight" target="Passenger_passingOut" />
+      <arc id="a295" source="stepIn__Door_stepInRear__Passenger_stepInAlight" target="lock" />
+      <arc id="a296" source="Train_parked" target="acq__unload__Train_unload__Passenger_unload" />
+      <arc id="a297" source="lock" target="acq__unload__Train_unload__Passenger_unload" />
+      <arc id="a298" source="acq__unload__Train_unload__Passenger_unload" target="have__unload__Train_unload__Passenger_unload" />
+      <arc id="a299" source="Passenger_onboard" target="syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited" />
+      <arc id="a300" source="have__unload__Train_unload__Passenger_unload" target="syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited" />
+      <arc id="a301" source="syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited" target="Passenger_exited" />
+      <arc id="a302" source="syh__unload__Train_unload__Passenger_unload__Passenger_onboard__Passenger_exited" target="have__unload__Train_unload__Passenger_unload" />
+      <arc id="a303" source="have__unload__Train_unload__Passenger_unload" target="rel__unload__Train_unload__Passenger_unload" />
+      <arc id="a304" source="rel__unload__Train_unload__Passenger_unload" target="Train_parked" />
+      <arc id="a305" source="rel__unload__Train_unload__Passenger_unload" target="lock" />
+      <arc id="a306" source="Train_cleared" target="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" />
+      <arc id="a307" source="Track_cleared3" target="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" />
+      <arc id="a308" source="Control_monitoring" target="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" />
+      <arc id="a309" source="lock" target="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" />
+      <arc id="a310" source="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" target="Train_parked" />
+      <arc id="a311" source="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" target="Track_free3" />
+      <arc id="a312" source="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" target="Control_monitoring" />
+      <arc id="a313" source="withdraw__Train_withdraw__Track_withdraw__Control_withdraw" target="lock" />
+    </page>
+  </net>
+</pnml>

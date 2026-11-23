@@ -1,0 +1,86 @@
+{
+  "name": "container_terminal",
+  "description": "Container terminal scenario (Fig. 4): containers, trucks, a ship and cranes.",
+  "synchronising": ["loadTruck", "unloadTruck", "loadShip", "heavyLift"],
+  "population": {"Container": 5, "Truck": 5, "Ship": 1, "Crane": 2},
+  "nets": {
+    "Container": {
+      "places": ["yard", "scanned", "held", "cleared", "onTruck", "atQuay", "onShip"],
+      "initial": "yard",
+      "final": "onShip",
+      "transitions": {
+        "scan": "scan",
+        "flag": "flag",
+        "reinspect": "reinspect",
+        "release": "release",
+        "loadTruck": "loadTruck",
+        "unloadTruck": "unloadTruck",
+        "loadShip": "loadShip",
+        "heavyLift": "heavyLift"
+      },
+      "arcs": [
+        ["yard", "scan"], ["scan", "scanned"],
+        ["scanned", "flag"], ["flag", "held"],
+        ["held", "reinspect"], ["reinspect", "scanned"],
+        ["scanned", "release"], ["release", "cleared"],
+        ["cleared", "loadTruck", "*"], ["loadTruck", "onTruck", "*"],
+        ["onTruck", "unloadTruck", "*"], ["unloadTruck", "atQuay", "*"],
+        ["atQuay", "loadShip", "*"], ["loadShip", "onShip", "*"],
+        ["atQuay", "heavyLift"], ["heavyLift", "onShip"]
+      ]
+    },
+    "Truck": {
+      "places": ["depot", "loaded", "arrived", "end"],
+      "initial": "depot",
+      "final": "end",
+      "transitions": {"loadTruck": "loadTruck", "drive": null, "unloadTruck": "unloadTruck"},
+      "arcs": [
+        ["depot", "loadTruck"], ["loadTruck", "loaded"],
+        ["loaded", "drive"], ["drive", "arrived"],
+        ["arrived", "unloadTruck"], ["unloadTruck", "end"]
+      ]
+    },
+    "Ship": {
+      "places": ["berthed", "loading", "sailed"],
+      "initial": "berthed",
+      "final": "sailed",
+      "transitions": {
+        "startLoading": "startLoading",
+        "loadShip": "loadShip",
+        "heavyLift": "heavyLift",
+        "depart": "depart"
+      },
+      "arcs": [
+        ["berthed", "startLoading"], ["startLoading", "loading"],
+        ["loading", "loadShip"], ["loadShip", "loading"],
+        ["loading", "heavyLift"], ["heavyLift", "loading"],
+        ["loading", "depart"], ["depart", "sailed"]
+      ]
+    },
+    "Crane": {
+      "places": ["ready", "idle", "twinLifting", "leading", "assisting", "offDuty"],
+      "initial": "ready",
+      "final": "offDuty",
+      "transitions": {
+        "startShift": "startShift",
+        "loadTruck": "loadTruck",
+        "unloadTruck": "unloadTruck",
+        "loadShip": "loadShip",
+        "heavyLift": "heavyLift",
+        "split": "split",
+        "join": "join",
+        "endShift": "endShift"
+      },
+      "arcs": [
+        ["ready", "startShift"], ["startShift", "idle"],
+        ["idle", "loadTruck"], ["loadTruck", "idle"],
+        ["idle", "unloadTruck"], ["unloadTruck", "idle"],
+        ["idle", "loadShip"], ["loadShip", "idle"],
+        ["idle", "heavyLift", 2], ["heavyLift", "twinLifting", 2],
+        ["twinLifting", "split", 2], ["split", "leading"], ["split", "assisting"],
+        ["leading", "join"], ["assisting", "join"], ["join", "idle", 2],
+        ["idle", "endShift"], ["endShift", "offDuty"]
+      ]
+    }
+  }
+}
