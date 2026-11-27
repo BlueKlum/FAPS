@@ -1,4 +1,4 @@
-"""Command line interface: ``san info|check|translate|rg <model.json>``."""
+"""Command line interface: ``san translate|verify <model.json>``."""
 
 from __future__ import annotations
 
@@ -6,12 +6,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from san.analysis import build_reachability_graph, check_soundness, is_bounded, shortest_path, trace
-from san.export import rg_to_dot, write_pnml
+from san.export import build_queries, write_pnml, write_queries
 from san.parser import ModelError, load_system
-from san.steps import enumerate_steps
-from san.translate import translate
-from san.validation import validate
+from san.tapaal import verify, verify_transfer
+from san.translate import find_synch_arc, translate
 
 
 def _assignments(text: str | None) -> dict[str, int] | None:
@@ -27,72 +25,22 @@ def _assignments(text: str | None) -> dict[str, int] | None:
     return out
 
 
-def cmd_info(args) -> int:
-    system = load_system(args.model, check=False, params=_assignments(args.param))
-    print(f"System {system.name}: {system.description}".rstrip(": "))
-    print(f"  types:          {', '.join(system.types)}")
-    print(f"  synchronising:  {', '.join(sorted(system.synchronising)) or '-'}")
-    print(f"  local labels:   {', '.join(sorted(system.local_labels)) or '-'}")
-    if system.parameters:
-        print(f"  parameters:     {system.parameters}")
-    print(f"  population:     {system.resolve_population()}")
-    for tau, net in system.nets.items():
-        print(f"  net {tau}: |P|={len(net.places)} |T|={len(net.transitions)} "
-              f"|F|={len(net.arcs)} i={net.initial} o={net.final}")
-    steps = enumerate_steps(system)
-    print(f"  steps ({len(steps)}):")
-    for s in steps:
-        print(f"    {s}")
-    issues = validate(system)
-    print("  validation:     " + ("ok" if not issues else ""))
-    for i in issues:
-        print(f"    {i}")
-    return 1 if any(i.severity == "error" for i in issues) else 0
-
-
-def cmd_check(args) -> int:
-    system = load_system(args.model, params=_assignments(args.param))
-    rg = build_reachability_graph(system, _assignments(args.population), max_states=args.max_states)
-    print(f"population {rg.population}")
-    print(f"RG: {len(rg)} markings, {len(rg.edges)} edges")
-    print(f"bounded:              {is_bounded(rg)}")
-    report = check_soundness(rg)
-    print(f"final reachable:      {rg.final is not None}")
-    print(f"option to complete:   {report.option_to_complete} ({len(report.stuck)} stuck markings)")
-    print(f"proper completion:    {report.proper_completion}")
-    print(f"no dead transitions:  {report.no_dead_transitions}")
-    for tau, t in report.dead:
-        print(f"    dead: {tau}.{t}")
-    print(f"SOUND:                {report.sound}")
-
-    if report.stuck:
-        path = shortest_path(rg, report.stuck)
-        print("\nshortest path to a stuck marking:")
-        _print_path(rg, path)
-    if rg.final is not None and args.witness:
-        print("\nshortest complete run:")
-        _print_path(rg, shortest_path(rg, [rg.final]))
-    return 0 if report.sound else 2
-
-
-def _print_path(rg, path) -> None:
-    print(f"  0  {rg.fmt(rg.initial)}")
-    for n, e in enumerate(path, 1):
-        binding = " ".join(str(b) for b in e.binding if b)
-        print(f"  {n:<2} {e.step} {binding}".rstrip())
-        print(f"       -> {rg.fmt(e.dst)}")
-    print(f"  trace: {' '.join(trace(path)) or '(empty)'}")
+def _transfer(text: str) -> tuple[str, str, str, int]:
+    """Parse ``TYPE:SOURCE:TARGET:N``, the synch-arc (SOURCE, TARGET) of net TYPE."""
+    parts = text.split(":")
+    if len(parts) != 4 or not parts[3].isdigit():
+        raise argparse.ArgumentTypeError(f"bad transfer {text!r}, expected TYPE:SOURCE:TARGET:N")
+    return parts[0], parts[1], parts[2], int(parts[3])
 
 
 def cmd_translate(args) -> int:
     system = load_system(args.model, params=_assignments(args.param))
     q = translate(system, _assignments(args.population))
     out = Path(args.output or Path(args.model).with_suffix(".pnml").name)
+    out.parent.mkdir(parents=True, exist_ok=True)
     write_pnml(q, out)
     print(f"wrote {out}  {q.stats()}")
     if not args.no_queries:
-        from san.export.queries import build_queries, write_queries
-
         qpath = out.with_suffix(".queries.xml")
         queries = build_queries(system, _assignments(args.population))
         write_queries(queries, qpath)
@@ -101,10 +49,10 @@ def cmd_translate(args) -> int:
 
 
 def cmd_verify(args) -> int:
-    from san.tapaal import verify
-
     system = load_system(args.model, params=_assignments(args.param))
     pop = system.resolve_population(_assignments(args.population))
+    for tau, source, target, _ in args.transfer or []:
+        find_synch_arc(system, tau, source, target)  # fail before running verifypn
     results, output = verify(
         system, pop, verifypn=args.verifypn, workdir=args.keep, timeout=args.timeout
     )
@@ -119,46 +67,33 @@ def cmd_verify(args) -> int:
             print(f"  {r.query.id:<{width}}  {verdict:<9}  {'' if r.ok else '<-- ' + r.query.description}")
     live = [r for r in results if r.query.id.startswith("Live__")]
     print(f"  live transitions: {sum(r.ok for r in live)}/{len(live)}")
+    for tau, source, target, n in args.transfer or []:
+        r, out = verify_transfer(
+            system, tau, source, target, n, pop,
+            verifypn=args.verifypn, workdir=args.keep, timeout=args.timeout,
+        )
+        if args.raw:
+            print(out)
+        verdict = {True: "TRUE", False: "FALSE", None: "NO ANSWER"}[r.verdict]
+        print(f"  {r.query.id:<{width}}  {verdict:<9}  ({r.query.description})")
+        results.append(r)
     unanswered = [r for r in results if r.verdict is None]
     if unanswered:
         print(f"  {len(unanswered)} queries unanswered (run with --raw to see verifypn output)")
         return 1
-    sound = all(r.ok for r in results if r.query.id != "FinalReachable")
-    print(f"SOUND: {sound}")
+    # Soundness = conditions 1-3 of Section 4.1; the other queries only need an answer.
+    print(f"SOUND: {not failed}")
     return 0 if not failed else 2
-
-
-def cmd_rg(args) -> int:
-    system = load_system(args.model, params=_assignments(args.param))
-    rg = build_reachability_graph(system, _assignments(args.population), max_states=args.max_states)
-    dot = rg_to_dot(rg, show_self_loops=args.self_loops)
-    if args.output:
-        Path(args.output).write_text(dot, encoding="utf-8")
-        print(f"wrote {args.output} ({len(rg)} markings)")
-    else:
-        print(dot)
-    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="san", description="Synchronised Agent Nets toolkit")
     sub = p.add_subparsers(dest="command", required=True)
 
-    def common(sp, population=True):
+    def common(sp):
         sp.add_argument("model", help="path to a model JSON file")
         sp.add_argument("-p", "--param", help="set model parameters, e.g. K=2,n=3")
-        if population:
-            sp.add_argument("-k", "--population", help="override population, e.g. X=1,Y=3")
-
-    sp = sub.add_parser("info", help="show the structure, steps and validation of a model")
-    common(sp, population=False)
-    sp.set_defaults(func=cmd_info)
-
-    sp = sub.add_parser("check", help="build RG(S,k) and check boundedness/soundness")
-    common(sp)
-    sp.add_argument("--max-states", type=int, default=1_000_000)
-    sp.add_argument("--witness", action="store_true", help="print a shortest complete run")
-    sp.set_defaults(func=cmd_check)
+        sp.add_argument("-k", "--population", help="override population, e.g. X=1,Y=3")
 
     sp = sub.add_parser("translate", help="translate to a plain P/T net (PNML, for TAPAAL)")
     common(sp)
@@ -173,14 +108,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--timeout", type=int, default=600, help="seconds (default 600)")
     sp.add_argument("-v", "--verbose", action="store_true", help="list every liveness query")
     sp.add_argument("--raw", action="store_true", help="print raw verifypn output")
+    sp.add_argument(
+        "--transfer",
+        type=_transfer,
+        action="append",
+        metavar="TYPE:SOURCE:TARGET:N",
+        help="also check that N agents can move over the synch-arc (SOURCE, TARGET) of TYPE in one step",
+    )
     sp.set_defaults(func=cmd_verify)
-
-    sp = sub.add_parser("rg", help="write the reachability graph as Graphviz DOT")
-    common(sp)
-    sp.add_argument("-o", "--output", help="output .dot file (default: stdout)")
-    sp.add_argument("--self-loops", action="store_true", help="include silent self-loops")
-    sp.add_argument("--max-states", type=int, default=100_000)
-    sp.set_defaults(func=cmd_rg)
     return p
 
 

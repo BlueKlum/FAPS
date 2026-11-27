@@ -1,4 +1,4 @@
-"""Translate an agent system S into a plain P/T net Q_S (Section 4.6, Table 1).
+"""Translate an agent system S into a plain P/T net Q_S (Section 4.2, Table 2).
 
 * Every place of every agent net becomes a place ``<type>_<place>``.
 * A global place ``lock`` (initially 1 token) makes every step atomic.
@@ -10,9 +10,16 @@
     - ``rel``: consumes ``have``, produces the numeric output and returns ``lock``.
   The number of ``syh`` firings is the binding.
 
-Known deviation: if a transition has a synch-arc into *and* out of the same place
-chain (p -> t -> q and q -> t -> r), ``syh`` can move an agent p -> q -> r inside one
-step, which the step rule does not allow. The models in ``models/`` do not use this.
+An agent may be moved on again within one lock cycle: with synch-arcs (p, t), (t, q),
+(q, t) and (t, r), the moves p -> q and q -> r send one agent from p to r. As the report
+argues, this is harmless. A step contains one transition per net, so both moves belong
+to the same t. Their net effect, one agent out of p and one into r, is the balanced
+binding b(p, t) = b(t, r) = 1, and that binding is enabled whenever p was marked. So the
+stable markings reachable in Q_S are still exactly the vertices of RG(S, k).
+Self-loops (p, t), (t, p) get no ``syh`` transition, since moving p -> p does nothing.
+
+Moves do matter when bindings are counted. The transfer property therefore uses its own
+net, built by :func:`translate_transfer`.
 """
 
 from __future__ import annotations
@@ -20,7 +27,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from san.model import AgentSystem
+from san.model import AgentSystem, Arc
 from san.ptnet import PTNet
 from san.steps import Step, enumerate_steps
 
@@ -95,6 +102,87 @@ def entry_transitions(system: AgentSystem) -> dict[tuple[str, str], list[str]]:
         for tt in step.transitions:
             out[tt].append(name)
     return out
+
+
+WATCH = "watch"
+MOVED = "moved"
+
+
+def counter_id(tau: str, arc: Arc) -> str:
+    return _sanitize(f"c__{tau}__{arc.source}__{arc.target}")
+
+
+def watched_have_id(step: Step) -> str:
+    return f"have_w__{step_id(step)}"
+
+
+def find_synch_arc(system: AgentSystem, tau: str, source: str, target: str) -> tuple[str, Arc]:
+    """The synch-arc (source, target) of net ``tau`` and the transition it is incident to."""
+    if tau not in system.nets:
+        raise ValueError(f"unknown agent type {tau!r}")
+    net = system.nets[tau]
+    for arc in net.arcs:
+        if arc.source == source and arc.target == target:
+            if not arc.is_synch:
+                raise ValueError(f"arc ({source}, {target}) of {tau} is not a synch-arc")
+            t = target if target in net.transitions else source
+            return t, arc
+    raise ValueError(f"net {tau} has no arc ({source}, {target})")
+
+
+def translate_transfer(
+    system: AgentSystem, tau: str, arc: Arc, population: dict[str, int] | None = None
+) -> PTNet:
+    """Build Q^a_S for the transfer property on the synch-arc ``arc`` of net ``tau``.
+
+    Q^a_S is Q_S plus a *watched* copy of every step sigma that contains the transition t
+    of ``arc``. The copy can start only once (it consumes the token in ``watch``):
+
+    * ``acq_w`` consumes the numeric input of sigma, ``lock`` and ``watch``, produces ``have_w``;
+    * ``syh_w`` for every pair (p, q) of synch-arcs (p, t'), (t', q) of a t' in sigma,
+      *including* p = q, moves one agent from p into the sink ``moved`` and reads ``have_w``.
+      If the pair belongs to t and uses ``arc``, it also adds a token to ``c_a``.
+
+    Agents moved by ``syh_w`` cannot be moved again, so at most m(p) agents leave every
+    source place p, and every sequence of moves is a balanced binding that is enabled in
+    the stable marking before ``acq_w``. Hence ``EF (have_w = 1 and c_a >= n)`` holds iff
+    some step of RG(S, k) containing t has b_t(arc) >= n. The watched copy is never
+    released, so Q^a_S is only meant for this query.
+    """
+    t = arc.target if arc.target in system.nets[tau].transitions else arc.source
+    q = translate(system, population)
+    counter = counter_id(tau, arc)
+    q.add_place(WATCH, 1)
+    q.add_place(MOVED, 0)
+    q.add_place(counter, 0)
+
+    for step in enumerate_steps(system):
+        if (tau, t) not in step.transitions:
+            continue
+        sid = step_id(step)
+        have = watched_have_id(step)
+        acq = f"acq_w__{sid}"
+        q.add_place(have, 0)
+        q.add_transition(acq)
+        for p, w in numeric_pre(system, step).items():
+            q.add_input(p, acq, w)
+        q.add_input(LOCK, acq)
+        q.add_input(WATCH, acq)
+        q.add_output(acq, have)
+
+        for tau2, t2 in step.transitions:
+            net = system.nets[tau2]
+            for a_in in net.synch_inputs(t2):
+                for a_out in net.synch_outputs(t2):
+                    src = place_id(tau2, a_in.source)
+                    name = f"syh_w__{sid}__{src}__{place_id(tau2, a_out.target)}"
+                    q.add_transition(name)
+                    q.add_input(src, name)
+                    q.add_output(name, MOVED)
+                    q.add_read(have, name)
+                    if tau2 == tau and t2 == t and arc in (a_in, a_out):
+                        q.add_output(name, counter)
+    return q
 
 
 def translate(system: AgentSystem, population: dict[str, int] | None = None) -> PTNet:

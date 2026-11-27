@@ -1,9 +1,8 @@
-"""Synchronised Agent Nets (SAN): parsing, model checking and translation to P/T nets."""
+"""Synchronised Agent Nets (SAN): translation to P/T nets and verification with TAPAAL."""
 
 from san.model import SYNCH, AgentNet, AgentSystem, Arc, Transition
 from san.parser import ModelError, load_system, parse_system
 from san.steps import Step, enumerate_steps
-from san.semantics import Semantics
 from san.translate import translate
 
 __all__ = [
@@ -17,7 +16,6 @@ __all__ = [
     "parse_system",
     "Step",
     "enumerate_steps",
-    "Semantics",
     "translate",
 ]
 

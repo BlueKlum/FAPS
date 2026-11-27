@@ -15,15 +15,6 @@ class Step:
     label: str | None
     transitions: tuple[tuple[str, str], ...]  # (agent type, transition name)
 
-    @property
-    def is_synchronised(self) -> bool:
-        return len(self.transitions) > 1
-
-    def __str__(self) -> str:
-        label = self.label if self.label is not None else "eps"
-        body = ", ".join(f"{tau}.{t}" for tau, t in self.transitions)
-        return f"{label}{{{body}}}"
-
 
 def enumerate_steps(system: AgentSystem) -> list[Step]:
     """All steps of ``system``: {t} for lambda(t) not in Sigma, plus Sync(l) for l in Sigma."""

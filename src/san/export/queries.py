@@ -1,8 +1,14 @@
-"""TAPAAL / verifypn queries (MCC XML property format) for the properties of Section 4.
+"""TAPAAL / verifypn queries (MCC XML property format) for the properties of Section 4.1.
 
-All queries refer to the translated net Q_S (see :mod:`san.translate`). Markings of
-Q_S that are in the middle of a step have ``lock = 0``, so state properties are
-restricted to stable markings with ``lock = 1``.
+The CTL formulas are those of Table 5 of the report, with the marking predicates
+
+    stable  := lock = 1
+    final   := stable and AND_tau o_tau = k_tau
+    final>= := stable and AND_tau o_tau >= k_tau
+    rest0   := AND_tau AND_{p in P_tau, p != o_tau} p = 0
+
+All queries refer to the translated net Q_S (see :mod:`san.translate`), except the
+transfer query, which refers to Q^a_S (:func:`san.translate.translate_transfer`).
 
 Deadlock queries are deliberately absent: a step whose synch-arcs may all carry 0
 agents is always enabled (in S and in Q_S), so "stuck" must be checked as AG EF final.
@@ -14,8 +20,9 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
-from san.model import AgentSystem
-from san.translate import LOCK, entry_transitions, place_id
+from san.model import AgentSystem, Arc
+from san.steps import enumerate_steps
+from san.translate import LOCK, counter_id, entry_transitions, place_id, watched_have_id
 
 MCC_NS = "http://mcc.lip6.fr/"
 
@@ -25,7 +32,7 @@ class Query:
     id: str
     description: str
     formula: ET.Element
-    expected_for_sound: bool  # the verdict a sound system must get
+    expected_for_sound: bool | None  # verdict a sound system must get; None: not a soundness condition
 
 
 # ----------------------------------------------------------- formula helpers
@@ -73,10 +80,10 @@ def build_queries(system: AgentSystem, population: dict[str, int] | None = None)
     final = _and(
         stable, *(_cmp("eq", place_id(tau, net.final), pop[tau]) for tau, net in system.nets.items())
     )
-    final_covered = _and(
+    final_geq = _and(
         stable, *(_cmp("ge", place_id(tau, net.final), pop[tau]) for tau, net in system.nets.items())
     )
-    others_empty = _and(
+    rest0 = _and(
         *(
             _cmp("eq", place_id(tau, p), 0)
             for tau, net in system.nets.items()
@@ -93,20 +100,20 @@ def build_queries(system: AgentSystem, population: dict[str, int] | None = None)
     )
 
     queries = [
-        Query("FinalReachable", "The final marking M^k_f is reachable", EF(final), True),
+        Query("FinalReachable", "M^k_f reachable: EF final", EF(final), None),
         Query(
             "OptionToComplete",
-            "Soundness 1: from every reachable marking the final marking is reachable",
+            "Soundness 1, option to complete: AG EF final",
             AG(EF(final)),
             True,
         ),
         Query(
             "ProperCompletion",
-            "Soundness 2: a stable marking covering M^k_f equals M^k_f",
-            AG(_or(_not(final_covered), others_empty)),
+            "Soundness 2, proper completion: AG (not final>= or rest0)",
+            AG(_or(_not(final_geq), rest0)),
             True,
         ),
-        Query("Bounded", "Section 4.1: no place of type tau holds more than k_tau agents", AG(bounded), True),
+        Query("Bounded", "Boundedness: AG AND_tau AND_p p <= k_tau", AG(bounded), None),
     ]
 
     for (tau, t), names in entry_transitions(system).items():
@@ -116,12 +123,34 @@ def build_queries(system: AgentSystem, population: dict[str, int] | None = None)
         queries.append(
             Query(
                 f"Live__{tau}__{t}",
-                f"Soundness 3 / liveness: {tau}.{t} occurs in some step of RG(S,k)",
+                f"Soundness 3, absence of dead transitions (liveness): {tau}.{t} is not dead",
                 EF(fireable),
                 True,
             )
         )
     return queries
+
+
+def transfer_query(system: AgentSystem, tau: str, arc: Arc, n: int) -> Query:
+    """Transfer n agents over the synch-arc ``arc`` of net ``tau``: EF (have_sigma = 1 and c_a >= n).
+
+    Checked on Q^a_S. ``have_sigma`` is the place of the watched copy of a step containing
+    the transition of ``arc``; there is one such place per step, so the formula takes the
+    disjunction over them.
+    """
+    t = arc.target if arc.target in system.nets[tau].transitions else arc.source
+    haves = [
+        _cmp("eq", watched_have_id(step), 1)
+        for step in enumerate_steps(system)
+        if (tau, t) in step.transitions
+    ]
+    formula = EF(_and(_or(*haves), _cmp("ge", counter_id(tau, arc), n)))
+    return Query(
+        f"Transfer__{tau}__{arc.source}__{arc.target}__{n}",
+        f"Transfer {n} agents over the synch-arc ({arc.source}, {arc.target}) of {tau}",
+        formula,
+        None,
+    )
 
 
 def queries_to_xml(queries: list[Query]) -> ET.ElementTree:

@@ -116,10 +116,6 @@ class AgentSystem:
             out |= net.labels
         return out
 
-    @property
-    def local_labels(self) -> set[str]:
-        return self.labels - self.synchronising
-
     def participants(self, label: str) -> list[str]:
         """Part(l): the agent types having at least one l-transition."""
         return [tau for tau, net in self.nets.items() if net.with_label(label)]

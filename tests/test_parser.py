@@ -35,7 +35,6 @@ def test_all_models_load(path):
 def test_fig1_structure(fig1):
     assert fig1.types == ["X", "Y"]
     assert fig1.synchronising == {"alpha"}
-    assert fig1.local_labels == {"beta"}
     assert fig1.nets["Y"].transitions["v"].is_silent
     # Example 2
     assert fig1.nets["Y"].f_minus("u2") == fig1.nets["Y"].f_plus("u2") == 2
@@ -82,3 +81,10 @@ def test_initial_place_with_preset_rejected():
     data["nets"]["X"]["arcs"] += [["o", "back"], ["back", "i"]]
     with pytest.raises(ModelError, match="initial place"):
         parse_system(data)
+
+
+def test_metro_parameter_scaling():
+    system = load_system(MODELS / "metro.json", params={"K": 2, "n": 3})
+    assert system.resolve_population()["Door"] == 4
+    shutdown = {a.source: a.weight for a in system.nets["Door"].inputs("shutdown")}
+    assert shutdown == {"locked": 4}

@@ -42,7 +42,7 @@ final marking is unreachable.
 ### Names
 
 Place and transition names only need to be unique within their own net; the tool
-qualifies them with the agent type (`X.p1`), so the disjointness required by
+qualifies them with the agent type (place `X_p1` in the PNML net), so the disjointness required by
 Definition 4 holds automatically.
 
 | File | Scenario |
@@ -50,4 +50,4 @@ Definition 4 holds automatically.
 | `example_fig1.json` | Running example of Fig. 1 (Examples 1–7) |
 | `container_terminal.json` | Container terminal, Fig. 4 |
 | `metro.json` | Driverless metro, Fig. 3 (parameters `K` trains, `n` passengers) |
-| `metro_faulty.json` | Metro with a non-synchronising steward shutdown (deadlocks) |
+| `metro_faulty.json` | Metro with a non-synchronising steward shutdown (cannot always complete) |
